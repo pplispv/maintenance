@@ -378,7 +378,7 @@ button, input, select, textarea{font-family:inherit; color:inherit;}
     </div>
     <div>
       <div class="brand-text">Fleet & Equipment Management</div>
-      <div class="brand-sub">PPLI PROJECT PT. FREEPORT INDONESIA</div>
+      <div class="brand-sub">PT. Prasadha Pamunah Limbah Industri<br>Project Waste Management PT. Freeport Indonesia</div>
     </div>
   </div>
   <div style="display:flex; gap:10px; align-items:center;">
@@ -748,7 +748,7 @@ button, input, select, textarea{font-family:inherit; color:inherit;}
     <span>Servis</span>
   </div>
   <div class="nav-btn" data-screen="laporan" onclick="goTo('laporan')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 2.7 17a1.8 1.8 0 0 0 1.5 2.7h15.6a1.8 1.8 0 0 0 1.5-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z"/><path d="M12 9v4M12 16.5v.01"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 2.7 17a1.8 1.8 0 0 0 1.5 2.7h15.6a1.8 1.8 0 0 0 1.5-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z"></path><path d="M12 9v4M12 16.5v.01"/></svg>
     <span>Laporan</span>
   </div>
 </div>
@@ -901,7 +901,7 @@ function login(){
     document.getElementById('gateError').textContent = "Aplikasi belum dikonfigurasi: URL Apps Script belum diisi admin.";
     document.getElementById('gateError').style.display = 'block';
     return;
-  }
+   }
   currentUserName = name;
   // determine admin rights
   isAdmin = ADMINS.includes(name.toLowerCase());
@@ -1097,8 +1097,8 @@ function monthKey(dateStr){
   if(typeof dateStr==='string' && /^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr.slice(0,7);
   const d = new Date(dateStr);
   if(isNaN(d.getTime())) return null;
-  const y = d.getFullYear(); const m = String(d.getMonth()+1).padStart(2,'0');
-  return `${y}-${m}`;
+  const y = d.getFullYear(); const mth = String(d.getMonth()+1).padStart(2,'0');
+  return `${y}-${mth}`;
 }
 
 // Local image mapping: map identifier (name / plate / code) -> image URL
@@ -1762,7 +1762,7 @@ function renderPeralatan(){
   if(!list) return;
   if(!DB.peralatan.length){
     list.innerHTML = `<div class="empty-state">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.4 2.4-2-2 2.4-2.4Z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17h13v-5H3v5Zm13-5 3-4h3l2 4"/><circle cx="7" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg>
       <p>Belum ada alat.<br>Tambahkan timbangan, portable jack, atau alat lain yang perlu tera/uji riksa.</p>
     </div>`;
     return;
@@ -1795,8 +1795,8 @@ function renderPeralatan(){
   } else {
     list.innerHTML = items.map((p,i)=>{
       const badge = p.status==='aktif' ? 'badge-ok' : p.status==='rusak' ? 'badge-warn' : 'badge-idle';
-      const monitoringHtml = equipmentExpiryChipsHtml(p);
       const subLine = [p.merk, p.model, p.jenisAlat, p.kapasitas].filter(Boolean).join(' · ');
+      const monitoringHtml = equipmentExpiryChipsHtml(p);
       return `<div class="item-card" onclick='openPeralatanAction("${p.id}")' style="cursor:pointer;">
           <div class="item-row">
             <div style="display:flex; gap:12px; align-items:center;">
@@ -1841,7 +1841,17 @@ function renderROBox(){
     const badge = p.status==='aktif' ? 'badge-ok' : p.status==='rusak' ? 'badge-warn' : 'badge-idle';
     const subLine = [p.merk, p.model, p.jenisAlat, p.kapasitas].filter(Boolean).join(' · ');
     const monitoringHtml = equipmentExpiryChipsHtml(p);
-    return `<div class="item-card" onclick='openROBoxAction("${p.id}")' style="cursor:pointer;"><div class="item-row"><div style="display:flex; gap:12px; align-items:center;">${p.photo?`<img class="veh-thumb" src="${p.photo}" alt="${p.namaAlat}">`:'<div style="width:64px; height:44px; border-radius:8px; background:var(--surface2); border:1px solid rgba(7,18,36,0.04)"></div>'}<div><div class="item-title" style="font-family:var(--font-display); font-size:15.5px; color:var(--primary); margin-bottom:4px;">${p.namaAlat||'-'}</div><div class="item-row" style="gap:8px; align-items:center;">${p.kodeAlat?`<span class="plate">${p.kodeAlat}</span>`:''}<span class="badge ${badge}">${p.status||'-'}</span></div><div class="item-sub" style="margin-top:4px;">${subLine||'-'}</div></div></div><div style="text-align:right;"><div class="item-sub">${p.lokasi||''}</div><div class="item-sub">${p.noSeri||''}</div></div></div>${monitoringHtml?`<div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">${monitoringHtml}</div>`:''}${canEditSection('ro-box')?`<div style="margin-top:8px; display:flex; gap:8px; justify-content:flex-end;"><button class="btn" onclick="event.stopPropagation(); openROBoxForm(${JSON.stringify(p).replace(/'/g,"&apos;")});">Ubah</button><button class="btn btn-danger" onclick="event.stopPropagation(); deleteROBox('${p.id}')">Hapus</button></div>`:''}</div>`;
+    return `<div class="item-card" onclick='openROBoxAction("${p.id}")' style="cursor:pointer;"><div class="item-row"><div style="display:flex; gap:12px; align-items:center;">${p.photo?`<img class="veh-thumb" src="${p.photo}" alt="${p.namaAlat}">`:'<div style="width:64px; height:44px; border-radius:8px; background:var(--surface2); border:1px solid rgba(7,18,36,0.04)"></div>'}<div><div class="item-title" style="font-family:var(--font-display); font-size:15.5px; color:var(--primary); margin-bottom:4px;">${p.namaAlat||'-'}</div><div class="item-row" style="gap:8px; align-items:center;">${p.kodeAlat?`<span class="plate">${p.kodeAlat}</span>`:''}<span class="badge ${badge}">${p.status}</span></div>
+              <div class="item-sub" style="margin-top:4px;">${subLine||'-'}</div>
+              ${p.equipmentCode?`<div class="item-sub">Kode: ${p.equipmentCode}${p.contractNumber?' · Kontrak: '+p.contractNumber:''}</div>`:''}
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div class="item-sub">${p.lokasi||''}</div>
+            <div class="item-sub">${p.noSeri||''}</div>
+          </div>
+        </div>
+        ${monitoringHtml?`<div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">${monitoringHtml}</div>`:''}${canEditSection('ro-box')?`<div style="margin-top:8px; display:flex; gap:8px; justify-content:flex-end;"><button class="btn" onclick="event.stopPropagation(); openROBoxForm(${JSON.stringify(p).replace(/'/g,"&apos;")});">Ubah</button><button class="btn btn-danger" onclick="event.stopPropagation(); deleteROBox('${p.id}')">Hapus</button></div>`:''}</div>`;
   }).join('');
   if(!compactView){
     list.querySelectorAll('.item-card').forEach((card, index)=>{
@@ -1903,7 +1913,7 @@ function expChip(label, dateStr){
     else if(days <= 60) cls = 'badge-idle';
   }
   const text = days <= 0 ? `${label} lewat ${Math.abs(days)}h` : `${label} ${days}h lagi`;
-  return `<span class="badge ${cls}" style="text-transform:none;">${badgeIconHTML('doc')} ${text}</span>`;
+  return `<span class="badge ${cls}" style="text-transform:none;">${badgeIconHTML(label)} ${text}</span>`;
 }
 
 /* PTFI TAGGING adalah indikator utama. Kalau TAG dalam zona waspada
@@ -2005,7 +2015,7 @@ function badgeIconHTML(key){
     case 'warn':
       return `<svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.29 3.86 1.82 18.14A2 2 0 0 0 3.6 21h16.8a2 2 0 0 0 1.78-2.86L13.71 3.86a2 2 0 0 0-3.42 0z"></path></svg>`;
     case 'open':
-      return `<svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>`;
+      return `<svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4"></path><path d="M12 16.5v.01"></path></svg>`;
     case 'doc':
     default:
       return `<svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>`;
@@ -2148,7 +2158,7 @@ function openKmForm(existing){
     <div class="field-row"><div class="field"><label>Tanggal</label><input id="kmTanggal" type="date" value="${ex? ex.tanggal : todayStr()}"></div><div class="field"><label>KM</label><input id="kmValue" type="number" value="${ex? ex.km||'' : ''}"></div></div>
     <div class="field-row"><div class="field"><label>Liter BBM</label><input id="kmLiterForm" type="number" value="${ex? ex.liter||'' : ''}"></div><div class="field"><label>Biaya BBM</label><input id="kmBiayaBbmForm" type="number" value="${ex? ex.biayaBbm||'' : ''}"></div></div>
     <div class="field"><label>Catatan</label><input id="kmNoteForm" value="${ex? ex.catatan||'' : ''}"></div>
-    <div style="display:flex; gap:8px;"><button class="btn btn-primary btn-full" onclick="saveKm('${ex? ex.id : ''}')">Simpan</button>${ex? `<button class="btn btn-danger" onclick="deleteKm('${ex.id}')">Hapus</button>` : ''}</div>
+    <div style="display:flex; gap:8px;"><button class="btn btn-primary btn-full" onclick="saveKm('${ex? ex.id : ''}')">Simpan</button>${ex? `<button class="btn" onclick="openKmAction('${ex.id}')">Lihat</button>` : ''}</div>
   `);
 }
 
@@ -2169,41 +2179,6 @@ function deleteKm(id){ if(!canEditSection('km')){ showToast('Anda tidak memiliki
 
 function performDeleteKm(id){ if(!canEditSection('km')){ showToast('Anda tidak memiliki akses hapus KM', 'err'); return; } DB.kmLogs = DB.kmLogs.filter(x=>x.id!==id); closeSheet(); saveToSheet(); renderAll(); showToast('Catatan KM dihapus', 'ok'); }
 
-function renderKmHistory(){
-  const vehicleId = document.getElementById('kmVehicleSelect').value;
-  const list = document.getElementById('kmHistoryList');
-  const q = (document.getElementById('searchKM') && document.getElementById('searchKM').value || '').toLowerCase().trim();
-  let logs = DB.kmLogs.filter(k=>k.vehicleId===vehicleId).sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
-  if(q){
-    logs = logs.filter(k=>((k.catatan||'') + ' ' + (k.dicatatOleh||'')).toLowerCase().includes(q) || String(k.km||'').includes(q) || (DB.vehicles.find(v=>v.id===k.vehicleId)||{}).plat.toLowerCase().includes(q));
-  }
-  const v = DB.vehicles.find(x=>x.id===vehicleId);
-  // update KM screen title to include equipment name like reports
-  const kmTitleEl = document.querySelector('#screen-km .section-title');
-  if(kmTitleEl){ kmTitleEl.textContent = v ? `Catat KM — ${v.equipmentName} (${v.plat||''})` : 'Catat KM'; }
-  if(!logs.length){
-    list.innerHTML = `<div class="empty-state"><p>Belum ada catatan KM untuk kendaraan ini.</p></div>`;
-    return;
-  }
-  list.innerHTML = logs.map(k=>`
-    <div class="item-card" onclick="openKmAction('${k.id}')" style="cursor:pointer;">
-      <div class="item-row">
-        <div>
-          <div class="item-title" style="font-family:var(--font-mono);">${v? (v.equipmentName + ' · '): ''}${k.km.toLocaleString('id-ID')} km</div>
-          <div class="item-sub">${k.catatan || '—'}</div>
-        </div>
-        <div style="text-align:right;">
-          <div class="item-sub">${fmtDate(k.tanggal)}</div>
-          <div class="item-sub">${k.dicatatOleh||''}</div>
-        </div>
-      </div>
-      ${canEditSection('km')? `<div style="margin-top:8px; display:flex; gap:8px; justify-content:flex-end;"><button class="btn" onclick="event.stopPropagation(); openKmForm(${JSON.stringify(k).replace(/'/g,"&apos;")});">Ubah</button><button class="btn btn-danger" onclick="event.stopPropagation(); deleteKm('${k.id}')">Hapus</button></div>` : ''}
-    </div>`).join('');
-}
-
-/* ============================================================
-   SERVICE HISTORY
-   ============================================================ */
 function openServiceForm(){
   // open form for new service or editing if an object is passed
   const existing = arguments[0] || null;
@@ -2317,8 +2292,7 @@ function openServiceAction(id){
   if(canEditSection('servis')) openServiceForm(s); else {
     openSheet('<div class="sheet-head"><div class="sheet-title">Detail Servis</div><div class="icon-btn" onclick="closeSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></div></div>'+
       `<div class="field"><label>${serviceROBox ? 'RO Box' : 'Kendaraan'}</label><div class="readonly-value">${serviceVehicleLabel}</div></div>`+
-      `<div class="field-row"><div class="field"><label>Tanggal</label><div class="readonly-value">${s.tanggal}</div></div><div class="field"><label>KM</label><div class="readonly-value">${s.km||'-'}</div></div></div>`+
-      `<div class="field-row"><div class="field"><label>Kategori</label><div class="readonly-value">${s.kategori||'-'}</div></div><div class="field"><label>Jenis</label><div class="readonly-value">${s.jenis}</div></div></div><div class="field"><label>Item</label><div class="readonly-value">${s.item||'-'}</div></div>`+
+      `<div class="field-row"><div class="field"><label>Tanggal</label><div class="readonly-value">${s.tanggal}</div></div><div class="field"><label>KM</label><div class="readonly-value">${s.km||'-'}</div></div></div><div class="field-row"><div class="field"><label>Kategori</label><div class="readonly-value">${s.kategori||'-'}</div></div><div class="field"><label>Jenis</label><div class="readonly-value">${s.jenis}</div></div></div><div class="field"><label>Item</label><div class="readonly-value">${s.item||'-'}</div></div>`+
       `<div class="field-row"><div class="field"><label>Bengkel</label><div class="readonly-value">${s.bengkel||''}</div></div><div class="field"><label>Biaya</label><div class="readonly-value">${s.biaya?('Rp '+s.biaya.toLocaleString('id-ID')):'-'}</div></div></div>`
     );
   }
@@ -2346,7 +2320,7 @@ function populateServiceFilters(){
   yearFilter.value = years.includes(currentYear) ? currentYear : '';
 
   const equipmentOptions = [];
-  DB.vehicles.forEach(v=>equipmentOptions.push({value:'vehicle:'+v.id, label:(v.equipmentName||v.plat||'Equipment tanpa nama') + (v.plat ? ' — '+v.plat : '')}));
+  DB.vehicles.forEach(v=>equipmentOptions.push({value:'vehicle:'+v.id, label:(v.equipmentName||v.plat||'Equipment') + (v.plat ? ' — '+v.plat : ''}));
   DB.services.filter(s=>!s.vehicleId && s.vehicleName).forEach(s=>{
     const vehicleName = String(s.vehicleName);
     const value = 'other:'+vehicleName;
@@ -2425,7 +2399,7 @@ function renderServices(){
           <div class="fleet-number">${itemNumber}</div>
           ${v ? vehicleIcon(v) : roBox && roBox.photo ? `<img class="veh-thumb" src="${roBox.photo}" alt="${roBox.namaAlat||'RO Box'}">` : '<div class="veh-icon" aria-hidden="true">+</div>'}
           <div>
-            <div class="item-row" style="gap:8px;"><span class="plate">${recordLabel}</span><span class="item-title">${vehicleLabel}</span></div>
+            <div class="item-row" style="gap:8px; align-items:center;"><span class="plate">${recordLabel}</span><span class="item-title">${vehicleLabel}</span></div>
             <div class="badge ${serviceCategoryClass(serviceCategory)}" style="text-transform:none; margin-top:6px;">${serviceCategory === 'regular' ? 'Regular service' : serviceCategory}</div>
             <div class="item-sub">${s.item || '—'}</div>
             <div class="item-sub">${s.bengkel||''}${s.km?' · '+s.km.toLocaleString('id-ID')+' km':''}</div>
@@ -2625,7 +2599,7 @@ function renderReports(){
           ${vehicleIcon(v)}
           <div>
             <div class="item-row" style="gap:8px; align-items:center;"><span class="plate">${v.plat||'?'}</span><span class="item-title">${v.equipmentName||''}</span><span class="badge ${badge}">${r.status}</span></div>
-            <div class="item-sub" style="margin-top:6px; color:var(--text);">${r.deskripsi.length>70?r.deskripsi.slice(0,70)+'…':r.deskripsi}</div>
+            <div class="item-sub" style="margin-top:6px; color:var(--text);">${r.deskripsi.length>60?r.deskripsi.slice(0,60)+'…':r.deskripsi}</div>
           </div>
         </div>
         <div style="text-align:right;">
@@ -2739,17 +2713,27 @@ function renderDashboard(){
     const v = DB.vehicles.find(x=>x.id===r.vehicleId);
     return `<div class="item-card" onclick="goTo('laporan')">
       <div class="item-row">
-        <div>
-          <div class="item-row" style="gap:8px;">${vehicleIcon(v)}<div style="display:inline-block;"><div class="item-row" style="gap:8px;"><span class="plate">${v?v.plat:'?'}</span><span class="badge badge-warn">${r.tingkat}</span></div>
-          <div class="item-sub" style="margin-top:6px; color:var(--text);">${r.deskripsi.length>60?r.deskripsi.slice(0,60)+'…':r.deskripsi}</div></div></div>
+        <div style="display:flex; gap:12px; align-items:center;">
+          <div class="fleet-number">${itemNumber}</div>
+          ${vehicleIcon(v)}
+          <div>
+            <div class="item-row" style="gap:8px; align-items:center;"><span class="plate">${v.plat||'?'}</span><span class="item-title">${v.equipmentName||''}</span><span class="badge ${badge}">${r.status}</span></div>
+            <div class="item-sub" style="margin-top:6px; color:var(--text);">${r.deskripsi.length>60?r.deskripsi.slice(0,60)+'…':r.deskripsi}</div>
+          </div>
         </div>
-        <div class="item-sub">${fmtDate(reportDate(r))}</div>
+        <div style="text-align:right;">
+          <div class="item-sub">${fmtDate(reportDate(r))}</div>
+          <div class="item-sub" style="text-transform:capitalize;">${r.tingkat}</div>
+        </div>
       </div>
+      ${canEditSection('laporan')? `<div style="margin-top:8px; display:flex; gap:8px; justify-content:flex-end;"><button class="btn" onclick="event.stopPropagation(); openReportForm(${JSON.stringify(r).replace(/'/g,"&apos;")});">Ubah</button><button class="btn btn-danger" onclick="event.stopPropagation(); deleteReport('${r.id}')">Hapus</button></div>` : ''}
     </div>`;
   }).join('');
 }
 
-/* Evaluasi kinerja: Uptime, MTBF, tren biaya, top 5 bermasalah */
+/* ============================================================
+   EVALUASI KINERJA
+   ============================================================ */
 function renderEvalKpis(){
   const refDate = new Date(appRefDateStr + 'T00:00:00');
   const totalFleet = DB.vehicles.length;
@@ -2999,8 +2983,7 @@ applyTheme(savedTheme);
 const I18N = {
   id: {
     brandText: 'Fleet & Equipment Management',
-    brandSub: 'PT. Prasadha Pamunah Limbah Industri
-Project Waste Management PT. Freeport Indonesia',
+    brandSub: 'PT. Prasadha Pamunah Limbah Industri<br>Project Waste Management PT. Freeport Indonesia',
     gateTitle: 'Selamat datang!',
     gateDesc: 'Sebelum memulai, silakan masukkan nama Anda. Nama ini akan digunakan untuk mencatat setiap aktivitas pada sistem.',
     gateBtn: 'Mulai →',
@@ -3062,7 +3045,7 @@ function toggleLanguage(){ setLanguage(currentLang==='id' ? 'en' : 'id'); }
 
 function applyTranslations(){
   const bt = document.querySelector('.brand-text'); if(bt) bt.textContent = t('brandText');
-  const bs = document.querySelector('.brand-sub'); if(bs) bs.textContent = t('brandSub');
+  const bs = document.querySelector('.brand-sub'); if(bs) bs.innerHTML = t('brandSub');
   const gT = document.getElementById('gateTitle'); if(gT) gT.textContent = t('gateTitle');
   const gD = document.getElementById('gateDesc'); if(gD) gD.textContent = t('gateDesc');
   const gB = document.getElementById('gateBtn'); if(gB) gB.textContent = t('gateBtn');
@@ -3109,11 +3092,8 @@ function translateTextNodes(){
   }catch(e){ console.warn('translateTextNodes error', e); }
 }
 
-setLanguage(currentLang);
+setLanguage(currentLang;
 
 // apply any image mappings in-memory (useful if DB already present)
 applyImageMappings();
 renderAll();
-</script>
-</body>
-</html>
