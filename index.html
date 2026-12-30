@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Fleet & Equipment Management — PTFI</title>
+<title>Fleet Equipment Management — PTFI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
@@ -69,9 +69,8 @@ button, input, select, textarea{font-family:inherit; color:inherit;}
   min-height:0;
 }
 .gate{position:relative; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:40px 18px;}
-.gate::before{content:''; position:fixed; inset:0; background-image:url('https://i.imgur.com/sMI9buJ.png'); background-size:cover; background-position:center right; opacity:1; filter:saturate(0.9) brightness(1.02); z-index:0}
-.gate::before{pointer-events:none}
-.gate-overlay{position:relative; z-index:2; width:100%; max-width:600px; padding:28px 28px; background:linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.99)); border-radius:12px; box-shadow:0 18px 40px rgba(11,20,36,0.06); display:flex; flex-direction:column; align-items:center; text-align:center}
+.gate::before{content:''; position:fixed; inset:0; background-image:url('https://i.imgur.com/VEljvzI.png'); background-size:cover; background-position:center right; opacity:1; filter:saturate(0.9) brightness(1.02); z-index:0}
+.gate-overlay{position:relative; z-index:2; width:100%; max-width:600px; padding:28px 28px; background:linear-gradient(180deg, rgba(255,255,255,0.96), rgba(255,255,255,0.99)); border-radius:12px; box-shadow:0 18px 40px rgba(11,20,36,0.06); display:block;}
 .gate-left{width:100%; text-align:center}
 .gate-left .gate-icon{margin:0 auto 8px}
 .gate-left .gate-input{margin:0 auto}
@@ -79,7 +78,7 @@ button, input, select, textarea{font-family:inherit; color:inherit;}
 .gate-right{display:none}
 .gate-icon{width:72px; height:72px; border-radius:999px; background:linear-gradient(180deg,#fff,#f3f8ff); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; margin-bottom:8px;}
 .gate h1{font-family:var(--font-display); font-size:28px; font-weight:700; margin-bottom:6px; color:var(--text)}
-.gate p{font-size:14px; color:var(--muted); line-height:1.5; max-width:560px; margin-bottom:14px; text-align:center}
+.gate p{font-size:14px; color:var(--muted); line-height:1.5; max-width:460px; margin-bottom:14px}
 .gate-input{width:100%; display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--border); padding:10px 12px; border-radius:10px;}
 .gate-input input{border:0; outline:none; width:100%; font-size:14px;}
 .gate-cta{margin-top:14px; display:flex;}
@@ -101,6 +100,12 @@ button, input, select, textarea{font-family:inherit; color:inherit;}
 .metric-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:22px;}
 .metric-card{background:linear-gradient(160deg, var(--surface2), var(--surface)); border:1px solid var(--border); border-radius:var(--radius); padding:14px; box-shadow:0 2px 10px rgba(0,0,0,0.18);}
 .metric-card{display:flex; gap:12px; align-items:center; background:linear-gradient(160deg, var(--surface2), var(--surface)); border:1px solid rgba(7,18,36,0.04); border-radius:12px; padding:12px 16px; box-shadow:0 6px 18px rgba(11,20,36,0.04);}
+.metric-card.mc-accent-red{border-left:3px solid var(--red);}
+.metric-card.mc-accent-amber{border-left:3px solid #F59E0B;}
+.metric-card.mc-accent-blue{border-left:3px solid var(--primary);}
+.metric-card.mc-accent-green{border-left:3px solid var(--green);}
+.fleet-split{display:flex; height:5px; border-radius:3px; overflow:hidden; margin-top:6px; background:var(--surface2); width:100%; max-width:120px;}
+.fleet-split span{height:100%;}
 .metric-icon{width:52px; height:52px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg, rgba(37,99,235,0.08), rgba(37,99,235,0.02)); color:var(--primary);}
 .metric-icon.icon-fleet{background:linear-gradient(180deg, rgba(37,99,235,0.12), rgba(37,99,235,0.03)); color:var(--primary);}
 .metric-icon.icon-tag{background:linear-gradient(180deg, rgba(249,115,22,0.08), rgba(249,115,22,0.02)); color: #FF7A2D}
@@ -197,37 +202,15 @@ button, input, select, textarea{font-family:inherit; color:inherit;}
   border:1px solid rgba(7,18,36,0.04); padding:7px 12px; border-radius:7px; letter-spacing:0.4px; color:var(--text);
 }
 .veh-thumb{width:64px; height:44px; object-fit:cover; border-radius:8px; border:1px solid rgba(7,18,36,0.04);} 
-/* fleet number badge shown on list cards */
-.fleet-number{display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:10px; background:linear-gradient(180deg, rgba(37,99,235,0.08), rgba(37,99,235,0.02)); color:var(--primary); font-weight:800; font-family:var(--font-mono); margin-right:8px;}
-.pagination{display:flex; align-items:center; justify-content:center; gap:10px; margin-top:14px;}
-.pagination-info{font-size:12px; color:var(--muted); min-width:110px; text-align:center;}
-.pagination .btn{padding:8px 12px; font-size:13px;}
-/* bilingual support: English shown in small italic when enabled */
-[data-show-en="false"] .eng{display:none}
-[data-show-en="true"] .eng{display:inline}
-.eng{font-style:italic; font-size:11px; color:var(--muted); margin-left:6px; font-weight:400;}
-/* place English small labels under Indonesian in metric cards */
-[data-show-en="true"] .metric-label .eng{display:block; margin-left:0; margin-top:6px; font-size:11px; font-style:italic}
-[data-show-en="false"] .eng{display:none}
-[data-show-en="true"] .eng{display:inline}
 
 /* badge type colors */
 .badge-tag{background:#EF4444; color:#fff}
 .badge-stnk{background:#F59E0B; color:#fff}
 .badge-pajak{background:#F97316; color:#fff}
-.badge-suket{background:#7C3AED; color:#fff}
-
-/* small reminder box used in dokumen list for SUKET reminders */
-.reminder-box{display:none}
-/* small inline reminder used for Izin B3 in dokumen list */
-.small-reminder{margin-top:6px; padding:6px 10px; background:rgba(244, 63, 94,0.04); border:1px solid rgba(244,63,94,0.06); border-radius:8px; font-size:12px; color:var(--muted);}
 .badge-keur{background:#F43F5E; color:#fff}
 .badge-annual{background:#10B981; color:#04211C}
 .badge-tera{background:#3B82F6; color:#fff}
 .badge-maintenance{background:#8B5CF6; color:#fff}
-.badge-service-preventive{background:#10B981; color:#04211C;}
-.badge-service-corrective{background:#EF4444; color:#fff;}
-.badge-service-regular{background:#2563EB; color:#fff;}
 .badge{font-size:12px; padding:6px 10px; border-radius:18px; font-weight:700; text-transform:uppercase; letter-spacing:0.3px; display:inline-flex; align-items:center; gap:8px; margin:6px 8px 6px 0;}
 .badge svg{width:14px; height:14px; vertical-align:middle; margin:0; fill:currentColor; stroke:currentColor}
 .badge .badge-icon{display:inline-flex; align-items:center; justify-content:center}
@@ -311,26 +294,6 @@ button, input, select, textarea{font-family:inherit; color:inherit;}
 .seg-btn{flex:1; text-align:center; padding:8px 4px; font-size:12.5px; font-weight:500; color:var(--muted); border-radius:7px; cursor:pointer;}
 .seg-btn.active{background:var(--primary); color:#FFFFFF; font-weight:600;}
 
-.service-toolbar{display:flex; flex-direction:column; gap:8px; align-items:stretch; width:100%;}
-.service-section-head{display:grid; grid-template-columns:180px minmax(0,1fr); align-items:start; gap:18px;}
-.service-section-head > .section-title{padding-top:10px; white-space:nowrap;}
-.service-toolbar-top{display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; gap:8px; align-items:center;}
-.service-toolbar-top .btn{min-width:86px; white-space:nowrap; padding-left:14px; padding-right:14px;}
-.service-filter-row{display:grid; grid-template-columns:repeat(4,minmax(105px,1fr)) minmax(165px,1.4fr) repeat(2,minmax(100px,1fr)); gap:8px; align-items:center;}
-.service-toolbar-top .search-input{width:100%; min-width:0;}
-.service-filter{border:1px solid var(--border); background:var(--surface); border-radius:8px; padding:9px 10px; font-size:13px; min-width:0; width:100%; height:38px;}
-.service-filter.cost{width:100%; min-width:0;}
-@media (max-width:720px){
-  .service-section-head{display:flex; flex-direction:column; gap:10px;}
-  .service-section-head > .section-title{padding-top:0;}
-  .service-toolbar{width:100%;}
-  .service-filter-row{grid-template-columns:repeat(2, minmax(0, 1fr));}
-  .service-filter, .service-filter.cost{width:100%; min-width:0;}
-  .service-toolbar-top .search-input{min-width:0; width:100%;}
-  .service-toolbar-top{grid-template-columns:minmax(0,1fr) auto auto auto;}
-  .service-toolbar-top .btn{min-width:78px; padding-left:10px; padding-right:10px;}
-}
-
 /* Bottom nav */
 .bottom-nav{
   position:fixed; bottom:0; left:0; right:0; z-index:20; background:var(--surface); backdrop-filter:none;
@@ -377,18 +340,17 @@ button, input, select, textarea{font-family:inherit; color:inherit;}
       <img src="https://i.imgur.com/wY6pd66.png" alt="PTFI" class="brand-mark-img">
     </div>
     <div>
-      <div class="brand-text">Fleet & Equipment Management</div>
-      <div class="brand-sub">PT. Prasadha Pamunah Limbah Industri<br>Project Waste Management PT. Freeport Indonesia</div>
+      <div class="brand-text">Fleet Equipment Management</div>
+      <div class="brand-sub">PPLI PROJECT PT. FREEPORT INDONESIA</div>
     </div>
   </div>
   <div style="display:flex; gap:10px; align-items:center;">
-    <button id="compactToggle" class="btn" style="display:none; padding:8px 12px; font-size:13px;" onclick="toggleCompactView()">Tampilan ringkas <span class="eng">Compact view</span></button>
+    <button id="compactToggle" class="btn" style="display:none; padding:8px 12px; font-size:13px;" onclick="toggleCompactView()">Compact view</button>
     <select id="themeSelect" onchange="changeTheme(this.value)" style="padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text);">
       <option value="corporate">Corporate</option>
       <option value="light">Light</option>
       <option value="dark">Dark</option>
     </select>
-    <button id="langToggle" class="btn" style="padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:var(--surface);" onclick="toggleLanguage()">EN</button>
     <div class="sync-pill" id="syncPill" onclick="handleSyncClick()">
       <div class="sync-dot"></div>
       <span id="syncLabel">offline</span>
@@ -404,13 +366,13 @@ button, input, select, textarea{font-family:inherit; color:inherit;}
         <div class="gate-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="#06A77D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 1 5 5v3a5 5 0 0 1-10 0V7a5 5 0 0 1 5-5z"></path><path d="M6 20v-2a6 6 0 0 1 12 0v2"></path></svg>
         </div>
-        <h1 id="gateTitle">Selamat datang!</h1>
-        <p id="gateDesc">Sebelum memulai, silakan masukkan nama Anda. Nama ini akan digunakan untuk mencatat setiap aktivitas pada sistem.</p>
+        <h1>Selamat datang!</h1>
+        <p>Sebelum memulai, silakan masukkan nama Anda. Nama ini akan digunakan untuk mencatat setiap aktivitas pada sistem.</p>
         <div class="gate-input" style="margin-top:12px;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA6B2" stroke-width="1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
           <input id="nameInput" placeholder="Masukkan nama Anda">
         </div>
-        <div class="gate-cta"><button id="gateBtn" class="btn btn-primary" onclick="login()">Mulai →</button></div>
+        <div class="gate-cta"><button class="btn btn-primary" onclick="login()">Mulai →</button></div>
         <div class="gate-features">
           <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#2B6CE8" stroke-width="1.6"><path d="M3 12h3l3 8 4-16 3 8h4"></path></svg><div style="font-size:13px; margin-left:6px;">Terintegrasi<br><span style="font-size:12px; color:var(--muted)">Tersimpan otomatis</span></div></div>
           <div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="#6B46C1" stroke-width="1.6"><path d="M3 12h18"></path><path d="M12 3v18"></path></svg><div style="font-size:13px; margin-left:6px;">Real-time<br><span style="font-size:12px; color:var(--muted)">Update instan</span></div></div>
@@ -429,122 +391,121 @@ button, input, select, textarea{font-family:inherit; color:inherit;}
 <div class="screen" id="screen-dashboard">
   <div class="section-head">
     <div>
-      <div class="section-title" id="lblDashboardTitle">Dashboard</div>
+      <div class="section-title">Dashboard</div>
       <div class="section-note" id="dashDate"></div>
     </div>
   </div>
   <div class="metric-grid">
-    <div class="metric-card">
+    <div class="metric-card mc-accent-blue">
       <div class="metric-icon icon-fleet" aria-hidden>
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18v10H3z"></path><circle cx="7.5" cy="16" r="1.8"></circle><circle cx="16.5" cy="16" r="1.8"></circle></svg>
       </div>
-      <div>
-        <div class="metric-label" id="lblTotalVehicles">Total Armada <span class="eng">Total fleet</span></div>
+      <div style="flex:1;">
+        <div class="metric-label">Total fleet</div>
         <div class="metric-value" id="mVehicles">0</div>
         <div class="metric-sub small" id="mVehiclesSub"></div>
+        <div class="fleet-split" id="fleetSplitBar"></div>
       </div>
     </div>
-    <div class="metric-card">
+    <div class="metric-card mc-accent-red">
       <div class="metric-icon icon-tag" aria-hidden>
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 10v6a2 2 0 0 1-2 2h-6l-8-8 6-6 8 6z"></path><circle cx="8.5" cy="8.5" r="1.2"></circle></svg>
       </div>
       <div>
-        <div class="metric-label" id="lblPtfiTag">PTFI TAGGING (30 Hari) <span class="eng">PTFI TAGGING Exp (30 days)</span></div>
+        <div class="metric-label">PTFI TAGGING EXP</div>
         <div class="metric-value red" id="mTagUrgent">0</div>
         <div class="metric-sub small" id="mTagUrgentSub"></div>
       </div>
     </div>
-    <div class="metric-card">
+    <div class="metric-card mc-accent-amber">
       <div class="metric-icon icon-doc" aria-hidden>
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2h6v8h-8v-6z"></path><path d="M4 6h6v14H4z"></path></svg>
       </div>
       <div>
-        <div class="metric-label" id="lblOtherDocs">Dokumen lain (kadaluwarsa) <span class="eng">Other docs exp</span></div>
+        <div class="metric-label">Dokumen lain Exp</div>
         <div class="metric-value amber" id="mOtherUrgent">0</div>
         <div class="metric-sub small" id="mOtherUrgentSub"></div>
       </div>
     </div>
-    <div class="metric-card">
+    <div class="metric-card mc-accent-red">
       <div class="metric-icon icon-report" aria-hidden>
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v6"></path><path d="M6 12h12"></path><path d="M6 16h12"></path></svg>
       </div>
       <div>
-        <div class="metric-label" id="lblAvailability">Ketersediaan Armada & Peralatan <span class="eng">Availability</span></div>
-        <div class="metric-value green" id="mAvailability">-</div>
-        <div class="metric-sub small" id="mAvailabilitySub"></div>
+        <div class="metric-label">Laporan terbuka</div>
+        <div class="metric-value red" id="mOpenReports">0</div>
+        <div class="metric-sub small" id="mOpenReportsSub"></div>
       </div>
     </div>
-    <div class="metric-card">
+    <div class="metric-card mc-accent-blue">
       <div class="metric-icon icon-calendar" aria-hidden>
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M16 3v4M8 3v4"></path></svg>
       </div>
       <div>
-        <div class="metric-label" id="lblCompliance">Kepatuhan dokumen <span class="eng">Document compliance</span></div>
-        <div class="metric-value green" id="mAvgExpiry">-</div>
-        <div class="metric-sub small" id="mAvgExpirySub">Dokumen patuh</div>
+        <div class="metric-label">Rata-rata hari ke expired</div>
+        <div class="metric-value" id="mAvgExpiry">-</div>
+        <div class="metric-sub small" id="mAvgExpirySub">Rata-rata expiry</div>
       </div>
     </div>
   </div>
-  <div class="section-head"><div class="section-title" id="lblTaggingTitle" style="font-size:14px;">Tagging &amp; Dokumen Prioritas</div></div>
+  <div class="section-head"><div class="section-title" style="font-size:14px;">Tagging &amp; dokumen Priority</div></div>
   <div class="card-list" id="dashDokumenList" style="margin-bottom:20px;"></div>
-  <div class="section-head"><div class="section-title" id="lblEvalTitle" style="font-size:16px;">Fleet Monitoring</div></div>
+  <div class="section-head"><div class="section-title" style="font-size:14px;">Laporan abnormal terbaru</div></div>
+  <div class="card-list" id="dashReportsList" style="margin-bottom:24px;"></div>
+
+  <div class="section-head"><div class="section-title" style="font-size:16px;">Evaluasi Kinerja</div></div>
   <div class="metric-grid">
     <div class="metric-card">
-      <div class="metric-icon icon-fleet" aria-hidden>
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18v10H3z"></path><circle cx="7.5" cy="16" r="1.8"></circle><circle cx="16.5" cy="16" r="1.8"></circle></svg>
-      </div>
-      <div>
-        <div class="metric-label">Total Kendaraan <span class="eng">Total fleet</span></div>
-        <div class="metric-value" id="mFleetTotal">0</div>
-        <div class="metric-sub small">Unit terdaftar</div>
-      </div>
-    </div>
-    <div class="metric-card">
       <div class="metric-icon icon-uptime" aria-hidden>
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12l4 4L19 6"></path></svg>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
       </div>
       <div>
-        <div class="metric-label">Good Condition</div>
-        <div class="metric-value green" id="mFleetGood">0</div>
-        <div class="metric-sub small">Tanpa laporan aktif</div>
+        <div class="metric-label">Fleet uptime</div>
+        <div class="metric-value green" id="mUptime">-</div>
+        <div class="metric-sub small" id="mUptimeSub"></div>
       </div>
     </div>
     <div class="metric-card">
-      <div class="metric-icon icon-report" aria-hidden>
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v9"></path><path d="M12 16v.01"></path><path d="M10.3 3.9 2.7 17a1.8 1.8 0 0 0 1.5 2.7h15.6a1.8 1.8 0 0 0 1.5-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z"></path></svg>
+      <div class="metric-icon icon-cost" aria-hidden>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 1v22"></path><path d="M17 5H7a3 3 0 0 0 0 6h6a3 3 0 0 1 0 6H7"></path></svg>
       </div>
       <div>
-        <div class="metric-label">Findings</div>
-        <div class="metric-value red" id="mFleetFindings">0</div>
-        <div class="metric-sub small">Laporan aktif</div>
+        <div class="metric-label">Cost per km</div>
+        <div class="metric-value" id="mCostPerKm">-</div>
+        <div class="metric-sub small" id="mCostPerKmSub"></div>
       </div>
     </div>
     <div class="metric-card">
       <div class="metric-icon icon-mttr" aria-hidden>
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.4 2.4-2-2 2.4-2.4Z"></path></svg>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
       </div>
       <div>
-        <div class="metric-label">Breakdown</div>
-        <div class="metric-value amber" id="mFleetBreakdown">0</div>
-        <div class="metric-sub small">Dalam perbaikan</div>
+        <div class="metric-label">Rata-rata waktu perbaikan</div>
+        <div class="metric-value" id="mMttr">-</div>
+        <div class="metric-sub small">MTTR</div>
+      </div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-icon icon-mtbf" aria-hidden>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+      </div>
+      <div>
+        <div class="metric-label">Rata-rata jarak antar kerusakan</div>
+        <div class="metric-value" id="mMtbf">-</div>
+        <div class="metric-sub small">MTBF</div>
       </div>
     </div>
   </div>
 
   <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:16px; margin-top:4px;" class="eval-grid">
     <div>
-      <div class="section-head"><div class="section-title" id="lblTrendTitle" style="font-size:14px;">Tren biaya maintenance (6 bulan)</div></div>
+      <div class="section-head"><div class="section-title" style="font-size:14px;">Tren biaya maintenance (6 bulan)</div></div>
       <div class="card-list-plain" id="trendChartWrap" style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px;"></div>
     </div>
     <div>
-      <div class="section-head"><div class="section-title" id="lblTop5Title" style="font-size:14px;">Top 5 Maintenance Corrective Action</div></div>
+      <div class="section-head"><div class="section-title" style="font-size:14px;">Top 5 kendaraan bermasalah</div></div>
       <div id="topProblemList" style="background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:6px 16px;"></div>
     </div>
-  </div>
-  
-  <div style="margin-top:18px;">
-    <div class="section-head"><div class="section-title" style="font-size:14px;">Laporan abnormal terbaru</div></div>
-    <div class="card-list" id="dashReportsList" style="margin-top:8px;"></div>
   </div>
 </div>
 
@@ -564,7 +525,6 @@ button, input, select, textarea{font-family:inherit; color:inherit;}
     <div class="seg-btn" data-f="keur" onclick="setDokumenFilter('keur')">KEUR</div>
     <div class="seg-btn" data-f="annual" onclick="setDokumenFilter('annual')" style="white-space:nowrap;">Annual</div>
     <div class="seg-btn" data-f="tera" onclick="setDokumenFilter('tera')" style="white-space:nowrap;">Tera Alat</div>
-    <div class="seg-btn" data-f="suket" onclick="setDokumenFilter('suket')" style="white-space:nowrap;">SUKET / Uji Riksa</div>
     <div class="seg-btn" data-f="maintenance" onclick="setDokumenFilter('maintenance')" style="white-space:nowrap;">Servis Preventif</div>
   </div>
   <div class="card-list" id="dokumenList"></div>
@@ -572,11 +532,8 @@ button, input, select, textarea{font-family:inherit; color:inherit;}
 
 <!-- ARMADA -->
 <div class="screen" id="screen-armada">
-    <div class="section-head">
-    <div style="display:flex; align-items:baseline; gap:12px;">
-      <div class="section-title" id="lblArmadaTitle">Armada</div>
-      <div class="section-note" id="armadaTotal" style="font-weight:700; color:var(--muted); font-size:14px;">&nbsp;</div>
-    </div>
+  <div class="section-head">
+    <div class="section-title">Armada</div>
       <div style="display:flex; gap:8px; align-items:center;">
         <div class="search-box">
           <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"></circle><path d="M21 21l-4.35-4.35"></path></svg>
@@ -604,22 +561,6 @@ button, input, select, textarea{font-family:inherit; color:inherit;}
       </div>
   </div>
   <div class="card-list" id="peralatanList"></div>
-</div>
-
-<!-- RO BOX -->
-<div class="screen" id="screen-ro-box">
-  <div class="section-head">
-    <div class="section-title">RO Box</div>
-    <div style="display:flex; gap:8px; align-items:center;">
-      <div class="search-box">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="6"></circle><path d="M21 21l-4.35-4.35"></path></svg>
-        <input id="searchROBox" class="search-input" placeholder="Cari RO Box (nama, kode, seri)" oninput="renderROBox()">
-        <button class="search-clear hidden" id="clearSearchROBox" onclick="clearSearch('searchROBox')">✕</button>
-      </div>
-      <button id="addROBoxBtn" class="btn" onclick="openROBoxForm()">+ RO Box</button>
-    </div>
-  </div>
-  <div class="card-list" id="roBoxList"></div>
 </div>
 
 <!-- FORM PAGE (halaman penuh untuk tambah/ubah, dipakai Armada & Peralatan) -->
@@ -662,40 +603,11 @@ button, input, select, textarea{font-family:inherit; color:inherit;}
 
 <!-- SERVIS -->
 <div class="screen" id="screen-servis">
-  <div class="section-head service-section-head">
+  <div class="section-head">
     <div class="section-title">Riwayat servis</div>
-    <div class="service-toolbar">
-      <div class="service-toolbar-top">
-        <input id="searchService" class="search-input" placeholder="Cari servis (plat, jenis, item)" oninput="renderServices()">
-        <button id="addKmBtn" class="btn" onclick="openKmForm()">+ KM</button>
-        <button id="addROBoxRecordBtn" class="btn" onclick="openROBoxRecordForm()">+ Record RO Box</button>
-        <button id="addServiceBtn" class="btn" onclick="openServiceForm()">+ Servis</button>
-      </div>
-      <div class="service-filter-row">
-        <select id="serviceAssetTypeFilter" class="service-filter" onchange="renderServices()">
-          <option value="">Semua sumber</option>
-          <option value="armada">Armada</option>
-          <option value="peralatan">Peralatan</option>
-          <option value="ro-box">RO Box</option>
-        </select>
-        <select id="serviceCategoryFilter" class="service-filter" onchange="renderServices()">
-          <option value="">Semua kategori</option>
-          <option value="preventive">Preventive</option>
-          <option value="corrective">Corrective</option>
-          <option value="regular">Regular service</option>
-        </select>
-        <select id="serviceMonthFilter" class="service-filter" onchange="renderServices()">
-          <option value="">Semua bulan</option>
-          <option value="01">Januari</option><option value="02">Februari</option><option value="03">Maret</option>
-          <option value="04">April</option><option value="05">Mei</option><option value="06">Juni</option>
-          <option value="07">Juli</option><option value="08">Agustus</option><option value="09">September</option>
-          <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
-        </select>
-        <select id="serviceYearFilter" class="service-filter" onchange="renderServices()"><option value="">Semua tahun</option></select>
-        <select id="serviceEquipmentFilter" class="service-filter" onchange="renderServices()"><option value="">Semua equipment</option></select>
-        <input id="serviceMinCost" class="service-filter cost" type="number" min="0" placeholder="Biaya min" oninput="renderServices()">
-        <input id="serviceMaxCost" class="service-filter cost" type="number" min="0" placeholder="Biaya maks" oninput="renderServices()">
-      </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <input id="searchService" class="search-input" placeholder="Cari servis (plat, jenis, item)" oninput="renderServices()">
+      <button id="addServiceBtn" class="btn" onclick="openServiceForm()">+ Servis</button>
     </div>
   </div>
   <div class="card-list" id="serviceList"></div>
@@ -739,16 +651,16 @@ button, input, select, textarea{font-family:inherit; color:inherit;}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.4 2.4-2-2 2.4-2.4Z"/></svg>
     <span>Peralatan</span>
   </div>
-  <div class="nav-btn" data-screen="ro-box" onclick="goTo('ro-box')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><path d="M8 9h8M8 13h8M8 17h5"></path></svg>
-    <span>RO Box</span>
+  <div class="nav-btn" data-screen="km" onclick="goTo('km')">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg>
+    <span>KM</span>
   </div>
   <div class="nav-btn" data-screen="servis" onclick="goTo('servis')">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.4 2.4-2-2 2.4-2.4Z"/></svg>
     <span>Servis</span>
   </div>
   <div class="nav-btn" data-screen="laporan" onclick="goTo('laporan')">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 2.7 17a1.8 1.8 0 0 0 1.5 2.7h15.6a1.8 1.8 0 0 0 1.5-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z"></path><path d="M12 9v4M12 16.5v.01"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9 2.7 17a1.8 1.8 0 0 0 1.5 2.7h15.6a1.8 1.8 0 0 0 1.5-2.7L13.7 3.9a1.8 1.8 0 0 0-3.4 0Z"/><path d="M12 9v4M12 16.5v.01"/></svg>
     <span>Laporan</span>
   </div>
 </div>
@@ -776,52 +688,20 @@ button, input, select, textarea{font-family:inherit; color:inherit;}
    4. Salin "Web app URL" yang muncul, tempel di bawah ini
 */
 const CONFIG = {
-  scriptUrl: "https://script.google.com/macros/s/AKfycbwxIkZFWwqYj0QHytiJu1IeJPRIh0nyyzNZd_KWQ-hzLcwRlTOhR-lP9fuSg0ue5Luf/exec",
+  scriptUrl: "https://script.google.com/macros/s/AKfycbxeS5CD7tDKqOROBCFVIjgWPW0wl39mWfUUzX-hiM7yNBCX6QwJ40s7QecJDzG4X4pvrQ/exec",
 };
-
-// SUKET default validity (months) used to auto-calculate expired date from issued date
-const SUKET_VALIDITY_MONTHS = 12;
-
-// Diagnostics: capture runtime errors and unhandled rejections so we can debug
-window.addEventListener('error', (ev) => {
-  try{ console.error('App runtime error', ev.error || ev.message); }catch(e){}
-  try{ const t=document.getElementById('toast'); if(t) { t.textContent = 'Error: ' + (ev.error?.message||ev.message||'unknown'); t.className='toast show err'; setTimeout(()=>t.className='toast',3000); } }catch(e){}
-  window.lastAppError = ev.error||ev;
-});
-window.addEventListener('unhandledrejection', (ev)=>{
-  try{ console.error('UnhandledRejection', ev.reason); }catch(e){}
-  window.lastAppError = ev.reason;
-});
-
-// Ensure the sync pill remains functional even if some other code fails to bind handlers.
-document.addEventListener('DOMContentLoaded', ()=>{
-  const sp = document.getElementById('syncPill');
-  // Ensure gate button and name input are wired even if inline handlers fail
-  const gateBtn = document.getElementById('gateBtn');
-  const nameInput = document.getElementById('nameInput');
-  if(gateBtn && typeof gateBtn.addEventListener === 'function') gateBtn.addEventListener('click', ()=>{ try{ login(); }catch(e){ console.error('login click error', e); } });
-  if(nameInput){ nameInput.addEventListener('keydown', (ev)=>{ if(ev.key==='Enter') { ev.preventDefault(); try{ login(); }catch(e){ console.error('enter->login error', e); } } }); }
-  // If there was an app error earlier, show it on the gate for debugging
-  if(window.lastAppError){ const ge = document.getElementById('gateError'); if(ge){ ge.style.display='block'; ge.textContent = 'Runtime error: ' + (window.lastAppError.message || String(window.lastAppError)); } }
-});
 
 /* ============================================================
    STATE
    ============================================================ */
-let DB = { vehicles: [], peralatan: [], roBox: [], kmLogs: [], services: [], reports: [] };
+let DB = { vehicles: [], peralatan: [], kmLogs: [], services: [], reports: [] };
 let currentUserName = "Pengguna";
 // Admin config: list of lowercase names allowed to edit
 const ADMINS = ['admin','supervisor','ptfi'];
 let isAdmin = false;
-function isMaintenanceUser(){ return currentUserName.toLowerCase() === 'maintenance'; }
-function canEditSection(section){ return isAdmin || (isMaintenanceUser() && ['km','servis','laporan'].includes(section)); }
-let serviceRecordMode = false;
 let reportFilter = "all";
 let dokumenFilter = "all";
 let activeScreen = "dashboard";
-const LIST_PAGE_SIZE = 8;
-let servicePage = 1;
-let reportPage = 1;
 
 // Reference date (YYYY-MM-DD) used when calculating days until expiry.
 // This is set when the page loads and updated after a successful sync,
@@ -835,13 +715,11 @@ function toggleCompactView(){
   document.getElementById('compactToggle').textContent = compactView ? 'Expanded view' : 'Compact view';
   if(activeScreen==='armada') renderVehicles();
   else if(activeScreen==='peralatan') renderPeralatan();
-  else if(activeScreen==='ro-box') renderROBox();
 }
 
 function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 function fmtDate(d){ return new Date(d).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}); }
-function todayStr(){ const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
-function reportDate(report){ return report && (report.tanggalLaporan || report.tanggal) || todayStr(); }
+function todayStr(){ return new Date().toISOString().slice(0,10); }
 
 function safeLower(x){ return x == null ? '' : String(x).toLowerCase(); }
 
@@ -901,7 +779,7 @@ function login(){
     document.getElementById('gateError').textContent = "Aplikasi belum dikonfigurasi: URL Apps Script belum diisi admin.";
     document.getElementById('gateError').style.display = 'block';
     return;
-      }
+  }
   currentUserName = name;
   // determine admin rights
   isAdmin = ADMINS.includes(name.toLowerCase());
@@ -922,19 +800,13 @@ function updateAdminUI(){
   const addVehicle = document.getElementById('addVehicleBtn');
   const addPeralatan = document.getElementById('addPeralatanBtn');
   const addService = document.getElementById('addServiceBtn');
-  const addKm = document.getElementById('addKmBtn');
-  const addROBoxRecord = document.getElementById('addROBoxRecordBtn');
   const addReport = document.getElementById('addReportBtn');
   const fab = document.getElementById('fab');
-  if(addVehicle) addVehicle.style.display = canEditSection('armada') ? 'inline-flex' : 'none';
-  if(addPeralatan) addPeralatan.style.display = canEditSection('peralatan') ? 'inline-flex' : 'none';
-  const addROBox = document.getElementById('addROBoxBtn');
-  if(addROBox) addROBox.style.display = canEditSection('ro-box') ? 'inline-flex' : 'none';
-  if(addService) addService.style.display = canEditSection('servis') ? 'inline-flex' : 'none';
-  if(addKm) addKm.style.display = canEditSection('km') ? 'inline-flex' : 'none';
-  if(addROBoxRecord) addROBoxRecord.style.display = canEditSection('servis') ? 'inline-flex' : 'none';
-  if(addReport) addReport.style.display = canEditSection('laporan') ? 'inline-flex' : 'none';
-  if(fab) fab.style.display = canEditSection(activeScreen) ? 'flex' : 'none';
+  if(addVehicle) addVehicle.style.display = isAdmin ? 'inline-flex' : 'none';
+  if(addPeralatan) addPeralatan.style.display = isAdmin ? 'inline-flex' : 'none';
+  if(addService) addService.style.display = isAdmin ? 'inline-flex' : 'none';
+  if(addReport) addReport.style.display = isAdmin ? 'inline-flex' : 'none';
+  if(fab) fab.style.display = isAdmin ? 'flex' : 'none';
 }
 
 /* ============================================================
@@ -956,7 +828,7 @@ function populateSearchUI(){
   populateSearchSuggestions();
   populateVehicleTypeFilter();
   // toggle clear buttons
-  ['searchArmada','searchPeralatan','searchROBox','searchKM','searchService','searchReport'].forEach(id=>{
+  ['searchArmada','searchPeralatan','searchKM','searchService','searchReport'].forEach(id=>{
     const el = document.getElementById(id);
     const btn = document.getElementById('clear' + id.charAt(0).toUpperCase() + id.slice(1));
     if(el && btn){ btn.classList.toggle('hidden', !el.value); }
@@ -975,7 +847,6 @@ function populateSearchSuggestions(){
   const vals = [];
   DB.vehicles.forEach(v=>{ if(v.plat) vals.push(v.plat); if(v.equipmentName) vals.push(v.equipmentName); if(v.equipmentCode) vals.push(v.equipmentCode); });
   DB.peralatan.forEach(p=>{ if(p.kodeAlat) vals.push(p.kodeAlat); if(p.namaAlat) vals.push(p.namaAlat); });
-  DB.roBox.forEach(p=>{ if(p.kodeAlat) vals.push(p.kodeAlat); if(p.namaAlat) vals.push(p.namaAlat); });
   // unique
   const uniq = Array.from(new Set(vals)).slice(0,200);
   ds.innerHTML = uniq.map(s=>`<option value="${s}"></option>`).join('');
@@ -988,50 +859,27 @@ function populateVehicleTypeFilter(){
 }
 
 function clearSearch(id){
-  const el = document.getElementById(id); if(!el) return; el.value = ''; if(id==='searchArmada' || id==='searchPeralatan' || id==='searchROBox') document.getElementById('clear'+id.charAt(0).toUpperCase()+id.slice(1)).classList.add('hidden');
+  const el = document.getElementById(id); if(!el) return; el.value = ''; if(id==='searchArmada' || id==='searchPeralatan') document.getElementById('clear'+id.charAt(0).toUpperCase()+id.slice(1)).classList.add('hidden');
   if(id==='searchArmada') renderVehicles();
   if(id==='searchPeralatan') renderPeralatan();
-  if(id==='searchROBox') renderROBox();
   if(id==='searchKM') renderKmHistory();
   if(id==='searchService') renderServices();
   if(id==='searchReport') renderReports();
 }
-
-function renderPagination(page, totalItems, setPageFn){
-  const totalPages = Math.max(1, Math.ceil(totalItems / LIST_PAGE_SIZE));
-  const safePage = Math.min(Math.max(1, page), totalPages);
-  if(totalItems <= LIST_PAGE_SIZE) return '';
-  return `<div class="pagination">
-    <button class="btn" ${safePage===1?'disabled':''} onclick="${setPageFn}(${safePage-1})">Sebelumnya</button>
-    <span class="pagination-info">Halaman ${safePage} / ${totalPages}</span>
-    <button class="btn" ${safePage===totalPages?'disabled':''} onclick="${setPageFn}(${safePage+1})">Berikutnya</button>
-  </div>`;
-}
-
-function setServicePage(page){ servicePage = page; renderServices(); }
-function setReportPage(page){ reportPage = page; renderReports(); }
 
 async function syncFromSheet(){
   if(CONFIG.scriptUrl.startsWith("ISI_")){
     setSyncStatus('err', 'belum diatur');
     return;
   }
-  if(window.location.protocol === 'file:'){
-    setSyncStatus('err', 'buka via HTTP');
-    showToast('Sinkronisasi tidak bisa dari file lokal. Buka melalui server HTTP atau hosting.', 'err');
-    return;
-  }
   setSyncStatus('busy', 'menyinkronkan…');
   try{
-    const res = await fetch(CONFIG.scriptUrl, { cache: 'no-store' });
+    const res = await fetch(CONFIG.scriptUrl);
     if(!res.ok) throw new Error("Gagal mengambil data (" + res.status + ")");
     const parsed = await res.json();
-    if(!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('Respons Apps Script bukan JSON data yang valid');
-    const hasRemoteROBox = Object.prototype.hasOwnProperty.call(parsed, 'roBox') || Object.prototype.hasOwnProperty.call(parsed, 'robox') || Object.prototype.hasOwnProperty.call(parsed, 'rOBox');
     DB = {
       vehicles: (parsed.vehicles || []).map(normalizeRow),
       peralatan: (parsed.peralatan || []).map(normalizeRow),
-      roBox: hasRemoteROBox ? (parsed.roBox || parsed.robox || parsed.rOBox || []).map(normalizeRow) : DB.roBox,
       kmLogs: (parsed.kmLogs || []).map(normalizeRow),
       services: (parsed.services || []).map(normalizeRow),
       reports: (parsed.reports || []).map(normalizeRow)
@@ -1044,11 +892,7 @@ async function syncFromSheet(){
     renderAll();
   }catch(e){
     setSyncStatus('err', 'gagal sinkron');
-    const detail = e instanceof TypeError
-      ? 'Koneksi diblokir browser (CORS), URL tidak aktif, atau akses Web App belum Anyone.'
-      : e.message;
-    showToast('Sinkron gagal: ' + detail, 'err');
-    console.error('syncFromSheet failed', e);
+    showToast('Sinkron gagal: ' + e.message, 'err');
   }
 }
 
@@ -1061,13 +905,7 @@ function normalizeRow(row){
   if('intervalKmServis' in row) row.intervalKmServis = row.intervalKmServis === '' ? null : Number(row.intervalKmServis);
   if('intervalHariServis' in row) row.intervalHariServis = row.intervalHariServis === '' ? null : Number(row.intervalHariServis);
   // Normalize common date fields from backend (may contain full ISO timestamps)
-  const dateFields = ['ptfiTagExpired','stnkExpired','pajakExpired','keurExpired','annualInspExpired','teraExpired','tanggal','tanggalLaporan'];
-  // include SUKET-related date fields
-  dateFields.push('suketInspectionDate','suketIssuedDate','suketExpiredDate');
-  // include calibration monitoring date fields
-  dateFields.push('calibrationIssuedDate','calibrationExpiredDate');
-  // include Izin B3 date fields
-  dateFields.push('ijinB3Issued','ijinB3Expired');
+  const dateFields = ['ptfiTagExpired','stnkExpired','pajakExpired','keurExpired','annualInspExpired','teraExpired','tanggal'];
   dateFields.forEach(f => {
     if(f in row && row[f]){
       const val = row[f];
@@ -1088,17 +926,6 @@ function normalizeRow(row){
     }
   });
   return row;
-}
-
-// Helper: return YYYY-MM for a date-like string using local date parts
-function monthKey(dateStr){
-  if(!dateStr) return null;
-  if(typeof dateStr==='string' && /^\d{4}-\d{2}$/.test(dateStr)) return dateStr;
-  if(typeof dateStr==='string' && /^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr.slice(0,7);
-  const d = new Date(dateStr);
-  if(isNaN(d.getTime())) return null;
-  const y = d.getFullYear(); const mth = String(d.getMonth()+1).padStart(2,'0');
-  return `${y}-${mth}`;
 }
 
 // Local image mapping: map identifier (name / plate / code) -> image URL
@@ -1151,11 +978,6 @@ function setPeralatanPhotoByIdentifier(identifier, url){
 }
 
 async function saveToSheet(){
-  if(window.location.protocol === 'file:'){
-    setSyncStatus('err', 'buka via HTTP');
-    showToast('Data belum tersimpan. Buka aplikasi melalui server HTTP atau hosting.', 'err');
-    return;
-  }
   setSyncStatus('busy', 'menyimpan…');
   try{
     const res = await fetch(CONFIG.scriptUrl, {
@@ -1167,11 +989,7 @@ async function saveToSheet(){
     setSyncStatus('ok', 'tersinkron');
   }catch(e){
     setSyncStatus('err', 'gagal simpan');
-    const detail = e instanceof TypeError
-      ? 'Koneksi diblokir browser (CORS), URL tidak aktif, atau akses Web App belum Anyone.'
-      : e.message;
-    showToast('Gagal menyimpan ke Google Sheet: ' + detail, 'err');
-    console.error('saveToSheet failed', e);
+    showToast('Gagal menyimpan ke Google Sheet: ' + e.message, 'err');
   }
 }
 
@@ -1185,10 +1003,10 @@ function goTo(screen){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById('screen-'+screen).classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.screen===screen));
-  document.getElementById('fab').classList.toggle('hidden', !canEditSection(screen));
-  // show compact toggle for equipment-style screens
+  document.getElementById('fab').classList.remove('hidden');
+  // show compact toggle only for Armada and Peralatan screens
   const ct = document.getElementById('compactToggle');
-  if(ct) ct.style.display = (screen==='armada' || screen==='peralatan' || screen==='ro-box') ? 'inline-flex' : 'none';
+  if(ct) ct.style.display = (screen==='armada' || screen==='peralatan') ? 'inline-flex' : 'none';
   renderAll();
   updateAdminUI();
 }
@@ -1196,7 +1014,6 @@ function goTo(screen){
 function handleFab(){
   if(activeScreen==='armada') openVehicleForm();
   else if(activeScreen==='peralatan') openPeralatanForm();
-  else if(activeScreen==='ro-box') openROBoxForm();
   else if(activeScreen==='servis') openServiceForm();
   else if(activeScreen==='laporan') openReportForm();
   else goTo('km');
@@ -1219,8 +1036,6 @@ function openFormPage(title, bodyHtml, returnTo){
   document.getElementById('fab').classList.add('hidden');
   document.getElementById('bottomNav').classList.remove('hidden');
   window.scrollTo(0,0);
-  // translate newly injected form page content
-  translateTextNodes();
 }
 
 function closeFormPage(){
@@ -1232,8 +1047,6 @@ function closeFormPage(){
    ============================================================ */
 function openSheet(html){
   document.getElementById('sheetContent').innerHTML = `<div class="sheet-handle"></div>` + html;
-  // translate any static texts inside sheet according to current language
-  translateTextNodes();
   document.getElementById('sheetOverlay').classList.add('active');
 }
 function closeSheet(){ document.getElementById('sheetOverlay').classList.remove('active'); }
@@ -1291,29 +1104,6 @@ function openVehicleForm(existing){
     <div class="field"><label>Inspection Number</label><input id="fInspeksi" value="${v.inspectionNumber||''}" placeholder="cth. INS-2026-091"></div>
     ${dateFieldHTML('fKeur', 'KEUR Expired Date', v.keurExpired)}
 
-    <div class="form-section-label">SUKET Monitoring</div>
-    <div class="field-row">
-      <div class="field">${dateFieldHTML('fSuketInspection', 'Inspection Date', v.suketInspectionDate)}</div>
-      <div class="field"><label>Inspection Number Report</label><input id="fSuketInspectNo" value="${v.suketInspectionNumber||''}" placeholder="cth. INSP-2026-001"></div>
-    </div>
-    <div class="field-row">
-      <div class="field">${dateFieldHTML('fSuketIssued', 'SUKET Issued Date', v.suketIssuedDate)}</div>
-      <div class="field"><label>Type of Equipment</label><input id="fSuketType" value="${v.suketType||''}" placeholder="cth. Timbangan"></div>
-    </div>
-    <div class="field-row">
-      <div class="field"><label>Number Certificate</label><input id="fSuketCert" value="${v.suketCertNumber||''}" placeholder="cth. CERT-12345"></div>
-      <div class="field">${dateFieldHTML('fSuketExpired', 'SUKET Expired Date', v.suketExpiredDate)}</div>
-    </div>
-
-    <div class="form-section-label">Izin B3</div>
-    <div class="field-row">
-      <div class="field">${dateFieldHTML('fIjinB3Issued', 'Issued Date', v.ijinB3Issued)}</div>
-      <div class="field"><label>Number Certificate</label><input id="fIjinB3Number" value="${v.ijinB3Number||''}" placeholder="cth. B3-2026-001"></div>
-    </div>
-    <div class="field-row">
-      <div class="field">${dateFieldHTML('fIjinB3Expired', 'Izin B3 Expired Date (auto if empty)', v.ijinB3Expired)}</div>
-    </div>
-
     <div class="form-section-label">PTFI Annual Inspection</div>
     <div class="field"><label>Annual Inspection Number</label><input id="fAnnualNo" value="${v.annualInspNumber||''}" placeholder="cth. AI-2026-014"></div>
     ${dateFieldHTML('fAnnualExp', 'Annual Inspection Expired Date', v.annualInspExpired)}
@@ -1331,38 +1121,6 @@ function openVehicleForm(existing){
     <button class="btn btn-primary btn-full" onclick="saveVehicle('${v.id||''}')">Simpan</button>
     ${existing ? `<button class="btn btn-danger btn-full" style="margin-top:8px;" onclick="deleteVehicle('${v.id}')">Hapus kendaraan</button>` : ''}
   `, 'armada');
-  // attach SUKET expiry updater after form HTML is injected — if user hasn't supplied an expired date,
-  // auto-fill the expired selects from issued date (issued + SUKET_VALIDITY_MONTHS)
-  setTimeout(()=>{
-    function updateSuketExpiredIfEmpty(){
-      const issued = getDateFieldValue('fSuketIssued');
-      if(!issued) return;
-      const dSel = document.getElementById('fSuketExpired_d');
-      const mSel = document.getElementById('fSuketExpired_m');
-      const ySel = document.getElementById('fSuketExpired_y');
-      if(!dSel || !mSel || !ySel) return;
-      // if any expired select already filled, don't overwrite
-      if(dSel.value || mSel.value || ySel.value) return;
-      const d = new Date(issued + 'T00:00:00'); d.setMonth(d.getMonth() + SUKET_VALIDITY_MONTHS);
-      dSel.value = d.getDate(); mSel.value = d.getMonth()+1; ySel.value = d.getFullYear();
-    }
-    ['fSuketIssued_d','fSuketIssued_m','fSuketIssued_y'].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener('change', updateSuketExpiredIfEmpty); });
-    updateSuketExpiredIfEmpty();
-    // Izin B3 auto-expiry behaviour: auto-fill expired date from issued date if empty
-    function updateIjinB3ExpiredIfEmpty(){
-      const issued = getDateFieldValue('fIjinB3Issued');
-      if(!issued) return;
-      const dSel = document.getElementById('fIjinB3Expired_d');
-      const mSel = document.getElementById('fIjinB3Expired_m');
-      const ySel = document.getElementById('fIjinB3Expired_y');
-      if(!dSel || !mSel || !ySel) return;
-      if(dSel.value || mSel.value || ySel.value) return;
-      const d = new Date(issued + 'T00:00:00'); d.setMonth(d.getMonth() + SUKET_VALIDITY_MONTHS);
-      dSel.value = d.getDate(); mSel.value = d.getMonth()+1; ySel.value = d.getFullYear();
-    }
-    ['fIjinB3Issued_d','fIjinB3Issued_m','fIjinB3Issued_y'].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener('change', updateIjinB3ExpiredIfEmpty); });
-    updateIjinB3ExpiredIfEmpty();
-  },80);
 }
 
 function openVehicleDetail(v){
@@ -1410,30 +1168,6 @@ function openVehicleDetail(v){
     <div class="field"><label>Inspection Number</label><div class="readonly-value">${val(v.inspectionNumber)}</div></div>
     <div class="field"><label>KEUR Expired</label><div class="readonly-value">${val(v.keurExpired)} ${v.keurExpired? expChip('KEUR', v.keurExpired):''}</div></div>
 
-    <div class="form-section-label">SUKET Monitoring</div>
-    <div class="field-row">
-      <div class="field"><label>Inspection Date</label><div class="readonly-value">${val(v.suketInspectionDate)}</div></div>
-      <div class="field"><label>Inspection Number Report</label><div class="readonly-value">${val(v.suketInspectionNumber)}</div></div>
-    </div>
-    <div class="field-row">
-      <div class="field"><label>SUKET Issued Date</label><div class="readonly-value">${val(v.suketIssuedDate)}</div></div>
-      <div class="field"><label>Type of Equipment</label><div class="readonly-value">${val(v.suketType)}</div></div>
-    </div>
-    <div class="field-row">
-      <div class="field"><label>Number Certificate</label><div class="readonly-value">${val(v.suketCertNumber)}</div></div>
-      <div class="field"><label>SUKET Expired</label><div class="readonly-value">${val(v.suketExpiredDate)} ${v.suketExpiredDate? expChip('SUKET', v.suketExpiredDate):''}</div></div>
-    </div>
-    <!-- SUKET EXP (Days) is auto-calculated from issued date -->
-
-      <div class="form-section-label">Izin B3</div>
-      <div class="field-row">
-        <div class="field"><label>Issued Date</label><div class="readonly-value">${val(v.ijinB3Issued)}</div></div>
-        <div class="field"><label>Number Certificate</label><div class="readonly-value">${val(v.ijinB3Number)}</div></div>
-      </div>
-      <div class="field-row">
-        <div class="field"><label>Izin B3 Expired</label><div class="readonly-value">${val(v.ijinB3Expired)} ${v.ijinB3Expired? expChip('Izin B3', v.ijinB3Expired):''}</div></div>
-      </div>
-
     <div class="form-section-label">PTFI Annual Inspection</div>
     <div class="field"><label>Annual Inspection Number</label><div class="readonly-value">${val(v.annualInspNumber)}</div></div>
     <div class="field"><label>Annual Inspection Expired</label><div class="readonly-value">${val(v.annualInspExpired)}</div></div>
@@ -1470,35 +1204,6 @@ function saveVehicle(id){
     lokasi: document.getElementById('fLokasi').value.trim(),
     status: document.getElementById('fStatus').value,
     ptfiTagExpired: getDateFieldValue('fPtfiTag'),
-    suketInspectionDate: getDateFieldValue('fSuketInspection'),
-    suketInspectionNumber: document.getElementById('fSuketInspectNo') ? document.getElementById('fSuketInspectNo').value.trim() : '',
-    suketIssuedDate: getDateFieldValue('fSuketIssued'),
-    suketType: document.getElementById('fSuketType') ? document.getElementById('fSuketType').value.trim() : '',
-    suketCertNumber: document.getElementById('fSuketCert') ? document.getElementById('fSuketCert').value.trim() : '',
-    // allow manual expired date; if not provided, compute from issued date
-    suketExpiredDate: (function(){
-      const manual = getDateFieldValue('fSuketExpired');
-      if(manual) return manual;
-      const issued = getDateFieldValue('fSuketIssued');
-      if(!issued) return '';
-      const d = new Date(issued + 'T00:00:00');
-      d.setMonth(d.getMonth() + SUKET_VALIDITY_MONTHS);
-      const y = d.getFullYear(); const m = String(d.getMonth()+1).padStart(2,'0'); const dd = String(d.getDate()).padStart(2,'0');
-      return `${y}-${m}-${dd}`;
-    })(),
-    // Izin B3 fields
-    ijinB3Issued: getDateFieldValue('fIjinB3Issued'),
-    ijinB3Number: document.getElementById('fIjinB3Number') ? document.getElementById('fIjinB3Number').value.trim() : '',
-    ijinB3Expired: (function(){
-      const manual = getDateFieldValue('fIjinB3Expired');
-      if(manual) return manual;
-      const issued = getDateFieldValue('fIjinB3Issued');
-      if(!issued) return '';
-      const d = new Date(issued + 'T00:00:00');
-      d.setMonth(d.getMonth() + SUKET_VALIDITY_MONTHS);
-      const y = d.getFullYear(); const m = String(d.getMonth()+1).padStart(2,'0'); const dd = String(d.getDate()).padStart(2,'0');
-      return `${y}-${m}-${dd}`;
-    })(),
     stnkExpired: getDateFieldValue('fStnk'),
     pajakExpired: getDateFieldValue('fPajak'),
     keurExpired: getDateFieldValue('fKeur'),
@@ -1525,9 +1230,9 @@ function saveVehicle(id){
    yang perlu tera / uji riksa berkala
    ============================================================ */
 function openPeralatanForm(existing){
-  if(!canEditSection(roBoxMode ? 'ro-box' : 'peralatan')){ showToast('Hanya admin yang dapat mengedit data', 'err'); return; }
+  if(!isAdmin){ showToast('Hanya admin yang dapat mengedit data', 'err'); return; }
   const p = existing || {};
-  openFormPage(existing ? (roBoxMode ? 'Ubah RO Box' : 'Ubah alat') : (roBoxMode ? 'Tambah RO Box' : 'Tambah alat'), `
+  openFormPage(existing ? 'Ubah alat' : 'Tambah alat', `
     <div class="form-section-label">Identitas Alat</div>
     <div class="field-row">
       <div class="field"><label>Kode Alat</label><input id="pKode" value="${p.kodeAlat||''}" placeholder="cth. AL-0031"></div>
@@ -1554,46 +1259,20 @@ function openPeralatanForm(existing){
       </select>
     </div>
 
-    <div class="form-section-label">PTFI TAGGING</div>
-    ${dateFieldHTML('pPtfiTag', 'PTFI TAGGING Expired Date', p.ptfiTagExpired)}
-
-    <div class="form-section-label">SUKET Monitoring</div>
-    <div class="field-row">
-      <div class="field">${dateFieldHTML('pSuketInspection', 'Inspection Date', p.suketInspectionDate)}</div>
-      <div class="field"><label>Inspection Number Report</label><input id="pSuketInspectNo" value="${p.suketInspectionNumber||''}" placeholder="cth. INSP-2026-001"></div>
-    </div>
-    <div class="field-row">
-      <div class="field">${dateFieldHTML('pSuketIssued', 'SUKET Issued Date', p.suketIssuedDate)}</div>
-      <div class="field"><label>Type of Equipment</label><input id="pSuketType" value="${p.suketType||''}" placeholder="cth. Timbangan"></div>
-    </div>
-    <div class="field-row">
-      <div class="field"><label>Number Certificate</label><input id="pSuketCert" value="${p.suketCertNumber||''}" placeholder="cth. CERT-12345"></div>
-      <div class="field">${dateFieldHTML('pSuketExpired', 'SUKET Expired Date', p.suketExpiredDate)}</div>
-    </div>
-    <div class="field"><label>Expired Days</label><div class="readonly-value">${daysUntil(p.suketExpiredDate) === null ? '-' : daysUntil(p.suketExpiredDate)}</div></div>
-
-    <div class="form-section-label">Calibration Monitoring</div>
-    <div class="field-row">
-      <div class="field"><label>Issued Date</label><div class="readonly-value">${val(p.calibrationIssuedDate)}</div></div>
-      <div class="field"><label>Number Certificate</label><div class="readonly-value">${val(p.calibrationCertNumber)}</div></div>
-    </div>
-    <div class="field-row">
-      <div class="field"><label>Expired Date</label><div class="readonly-value">${val(p.calibrationExpiredDate)} ${p.calibrationExpiredDate ? expChip('Calibration', p.calibrationExpiredDate) : ''}</div></div>
-      <div class="field"><label>Expired Days</label><div class="readonly-value">${daysUntil(p.calibrationExpiredDate) === null ? '-' : daysUntil(p.calibrationExpiredDate)}</div></div>
-    </div>
+    <div class="form-section-label">Tera / Uji Riksa</div>
+    <div class="field"><label>Nomor Sertifikat Tera/Uji Riksa</label><input id="pTeraNo" value="${p.teraNumber||''}" placeholder="cth. TERA-2026-088"></div>
+    ${dateFieldHTML('pTeraExp', 'Tanggal Expired Tera/Uji Riksa', p.teraExpired)}
 
     <button class="btn btn-primary btn-full" onclick="savePeralatan('${p.id||''}')">Simpan</button>
     ${existing ? `<button class="btn btn-danger btn-full" style="margin-top:8px;" onclick="deletePeralatan('${p.id}')">Hapus alat</button>` : ''}
-  `, roBoxMode ? 'ro-box' : 'peralatan');
+  `, 'peralatan');
 }
-
-function openROBoxForm(existing){ roBoxMode = true; openPeralatanForm(existing); }
 
 function openPeralatanDetail(p){
   const val = x=> x||'-';
   const teraDays = daysUntil(p.teraExpired);
   const teraText = teraDays===null?'-':(teraDays<=0?`Lewat ${Math.abs(teraDays)} hari`:`${teraDays} hari lagi`);
-  openFormPage(roBoxMode ? 'Detail RO Box' : 'Detail alat', `
+  openFormPage('Detail alat', `
     <div class="form-section-label">Identitas Alat</div>
     <div class="field-row">
       <div class="field"><label>Kode Alat</label><div class="readonly-value">${val(p.kodeAlat)}</div></div>
@@ -1615,55 +1294,20 @@ function openPeralatanDetail(p){
 
       <div class="field"><label>Gambar</label><div class="readonly-value">${p.photo?`<img src="${p.photo}" class="veh-thumb" style="max-width:180px">`:'-'}</div></div>
 
-    <div class="form-section-label">PTFI TAGGING</div>
-    <div class="field"><label>PTFI TAGGING Expired Date</label><div class="readonly-value">${val(p.ptfiTagExpired)} ${p.ptfiTagExpired ? expChip('PTFI TAGGING', p.ptfiTagExpired) : ''}</div></div>
-
-    <div class="form-section-label">SUKET Monitoring</div>
-    <div class="field-row">
-      <div class="field"><label>Inspection Date</label><div class="readonly-value">${val(p.suketInspectionDate)}</div></div>
-      <div class="field"><label>Inspection Number Report</label><div class="readonly-value">${val(p.suketInspectionNumber)}</div></div>
-    </div>
-    <div class="field-row">
-      <div class="field"><label>SUKET Issued Date</label><div class="readonly-value">${val(p.suketIssuedDate)}</div></div>
-      <div class="field"><label>Type of Equipment</label><div class="readonly-value">${val(p.suketType)}</div></div>
-    </div>
-    <div class="field-row">
-      <div class="field"><label>Number Certificate</label><div class="readonly-value">${val(p.suketCertNumber)}</div></div>
-      <div class="field"><label>SUKET Expired Date</label><div class="readonly-value">${val(p.suketExpiredDate)} ${p.suketExpiredDate ? expChip('SUKET', p.suketExpiredDate) : ''}</div></div>
-    </div>
-    <div class="field"><label>Expired Days</label><div class="readonly-value">${daysUntil(p.suketExpiredDate) === null ? '-' : daysUntil(p.suketExpiredDate)}</div></div>
-
-    <div class="form-section-label">Calibration Monitoring</div>
-    <div class="field-row">
-      <div class="field"><label>Issued Date</label><div class="readonly-value">${val(p.calibrationIssuedDate)}</div></div>
-      <div class="field"><label>Number Certificate</label><div class="readonly-value">${val(p.calibrationCertNumber)}</div></div>
-    </div>
-    <div class="field-row">
-      <div class="field"><label>Expired Date</label><div class="readonly-value">${val(p.calibrationExpiredDate)} ${p.calibrationExpiredDate ? expChip('Calibration', p.calibrationExpiredDate) : ''}</div></div>
-      <div class="field"><label>Expired Days</label><div class="readonly-value">${daysUntil(p.calibrationExpiredDate) === null ? '-' : daysUntil(p.calibrationExpiredDate)}</div></div>
-    </div>
-
-  `, roBoxMode ? 'ro-box' : 'peralatan');
+    <div class="form-section-label">Tera / Uji Riksa</div>
+    <div class="field"><label>Nomor Sertifikat</label><div class="readonly-value">${val(p.teraNumber)}</div></div>
+    <div class="field"><label>Tanggal Expired</label><div class="readonly-value">${val(p.teraExpired)} ${p.teraExpired? expChip('Tera', p.teraExpired):''}</div></div>
+  `, 'peralatan');
 }
-
-function openROBoxDetail(p){ roBoxMode = true; openPeralatanDetail(p); }
 
 function openPeralatanAction(id){
   const p = DB.peralatan.find(x=>x.id===id);
   if(!p) return;
-  roBoxMode = false;
   if(isAdmin) openPeralatanForm(p); else openPeralatanDetail(p);
 }
 
-function openROBoxAction(id){
-  const p = DB.roBox.find(x=>x.id===id);
-  if(!p) return;
-  roBoxMode = true;
-  if(canEditSection('ro-box')) openPeralatanForm(p); else openPeralatanDetail(p);
-}
-
 function savePeralatan(id){
-  if(!canEditSection(roBoxMode ? 'ro-box' : 'peralatan')){ showToast('Hanya admin yang dapat mengedit data', 'err'); return; }
+  if(!isAdmin){ showToast('Hanya admin yang dapat mengedit data', 'err'); return; }
   const nama = document.getElementById('pNama').value.trim();
   if(!nama){ showToast('Nama alat wajib diisi', 'err'); return; }
   const data = {
@@ -1677,59 +1321,36 @@ function savePeralatan(id){
     lokasi: document.getElementById('pLokasi').value.trim(),
     photo: document.getElementById('pPhoto')? document.getElementById('pPhoto').value.trim() : '',
     status: document.getElementById('pStatus').value,
-    ptfiTagExpired: getDateFieldValue('pPtfiTag'),
-    suketInspectionDate: getDateFieldValue('pSuketInspection'),
-    suketInspectionNumber: document.getElementById('pSuketInspectNo') ? document.getElementById('pSuketInspectNo').value.trim() : '',
-    suketIssuedDate: getDateFieldValue('pSuketIssued'),
-    suketType: document.getElementById('pSuketType') ? document.getElementById('pSuketType').value.trim() : '',
-    suketCertNumber: document.getElementById('pSuketCert') ? document.getElementById('pSuketCert').value.trim() : '',
-    suketExpiredDate: getDateFieldValue('pSuketExpired') || (function(){
-      const issued = getDateFieldValue('pSuketIssued');
-      if(!issued) return '';
-      const d = new Date(issued + 'T00:00:00');
-      d.setMonth(d.getMonth() + SUKET_VALIDITY_MONTHS);
-      const y = d.getFullYear(); const m = String(d.getMonth()+1).padStart(2,'0'); const dd = String(d.getDate()).padStart(2,'0');
-      return `${y}-${m}-${dd}`;
-    })(),
-    calibrationIssuedDate: getDateFieldValue('pCalibrationIssued'),
-    calibrationCertNumber: document.getElementById('pCalibrationCert') ? document.getElementById('pCalibrationCert').value.trim() : '',
-    calibrationExpiredDate: getDateFieldValue('pCalibrationExpired') || (function(){
-      const issued = getDateFieldValue('pCalibrationIssued');
-      if(!issued) return '';
-      const d = new Date(issued + 'T00:00:00');
-      d.setMonth(d.getMonth() + SUKET_VALIDITY_MONTHS);
-      const y = d.getFullYear(); const m = String(d.getMonth()+1).padStart(2,'0'); const dd = String(d.getDate()).padStart(2,'0');
-      return `${y}-${m}-${dd}`;
-    })()
+    teraNumber: document.getElementById('pTeraNo').value.trim(),
+    teraExpired: getDateFieldValue('pTeraExp')
   };
   if(id){
-    const p = DB.roBox.find(x=>x.id===id);
+    const p = DB.peralatan.find(x=>x.id===id);
     Object.assign(p, data);
   } else {
-    DB.roBox.push({ id: uid(), ...data });
+    DB.peralatan.push({ id: uid(), ...data });
   }
   saveToSheet();
   showToast('Alat disimpan', 'ok');
-  goTo(roBoxMode ? 'ro-box' : 'peralatan');
+  goTo('peralatan');
 }
 
 function deletePeralatan(id){
-  if(!canEditSection(roBoxMode ? 'ro-box' : 'peralatan')){ showToast('Hanya admin yang dapat menghapus data', 'err'); return; }
+  if(!isAdmin){ showToast('Hanya admin yang dapat menghapus data', 'err'); return; }
   openSheet(`
     <div class="sheet-head">
       <div class="sheet-title">Konfirmasi hapus</div>
-      <div class="icon-btn" onclick="closeSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></div>
+      <div class="icon-btn" onclick="closeSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
     </div>
-    <p>Anda yakin ingin menghapus ${roBoxMode ? 'RO Box' : 'alat'} ini? Tindakan ini tidak dapat dibatalkan.</p>
+    <p>Anda yakin ingin menghapus alat ini? Tindakan ini tidak dapat dibatalkan.</p>
     <div style="display:flex; gap:8px; margin-top:12px;"><button class="btn" onclick="closeSheet()">Tidak</button><button class="btn btn-danger" onclick="performDeletePeralatan('${id}')">Ya, Hapus</button></div>
   `);
 }
 
 function performDeletePeralatan(id){
-  if(!canEditSection(roBoxMode ? 'ro-box' : 'peralatan')){ showToast('Hanya admin yang dapat menghapus data', 'err'); return; }
-  if(roBoxMode) DB.roBox = DB.roBox.filter(p=>p.id!==id);
-  else DB.peralatan = DB.peralatan.filter(p=>p.id!==id);
-  closeSheet(); saveToSheet(); showToast(roBoxMode ? 'RO Box dihapus' : 'Alat dihapus', 'ok'); goTo(roBoxMode ? 'ro-box' : 'peralatan');
+  if(!isAdmin){ showToast('Hanya admin yang dapat menghapus data', 'err'); return; }
+  DB.peralatan = DB.peralatan.filter(p=>p.id!==id);
+  closeSheet(); saveToSheet(); showToast('Alat dihapus', 'ok'); goTo('peralatan');
 }
 
 // Delete vehicle with confirmation and cascade removal of related records
@@ -1738,7 +1359,7 @@ function deleteVehicle(id){
   openSheet(`
     <div class="sheet-head">
       <div class="sheet-title">Konfirmasi hapus</div>
-      <div class="icon-btn" onclick="closeSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></div>
+      <div class="icon-btn" onclick="closeSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
     </div>
     <p>Anda yakin ingin menghapus kendaraan ini beserta semua catatan terkait (KM, servis, laporan)?</p>
     <div style="display:flex; gap:8px; margin-top:12px;"><button class="btn" onclick="closeSheet()">Tidak</button><button class="btn btn-danger" onclick="performDeleteVehicle('${id}')">Ya, Hapus</button></div>
@@ -1761,7 +1382,7 @@ function renderPeralatan(){
   if(!list) return;
   if(!DB.peralatan.length){
     list.innerHTML = `<div class="empty-state">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17h13v-5H3v5Zm13-5 3-4h3l2 4"/><circle cx="7" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14.7 6.3a4 4 0 0 1-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 1 5.4-5.4l-2.4 2.4-2-2 2.4-2.4Z"/></svg>
       <p>Belum ada alat.<br>Tambahkan timbangan, portable jack, atau alat lain yang perlu tera/uji riksa.</p>
     </div>`;
     return;
@@ -1774,17 +1395,18 @@ function renderPeralatan(){
   if(compactView){
     list.innerHTML = `
       <table class="compact-table">
-        <thead><tr><th>No.</th><th>Kode / Nama Alat</th><th>Status</th><th>Monitoring</th><th>Lokasi / Seri</th><th style="width:140px">Aksi</th></tr></thead>
+        <thead><tr><th>Kode / Nama Alat</th><th>Status</th><th>Tera</th><th>Lokasi / Seri</th><th style="width:140px">Aksi</th></tr></thead>
         <tbody>
-          ${items.map((p,i)=>{
+          ${items.map(p=>{
+            const teraDays = daysUntil(p.teraExpired);
+            const teraText = teraDays===null?'-':(teraDays<=0?`Lewat ${Math.abs(teraDays)} hari`:`${teraDays} hari`);
             const badge = p.status==='aktif' ? 'badge-ok' : p.status==='rusak' ? 'badge-warn' : 'badge-idle';
             const name = p.namaAlat || '-';
             const code = p.kodeAlat ? (' · ' + p.kodeAlat) : '';
-            const monitoringHtml = equipmentExpiryChipsHtml(p);
             return `<tr onclick='openPeralatanAction("${p.id}")' style="cursor:pointer;">
-              <td><div class="fleet-number">${i+1}</div></td><td><strong>${name}</strong>${code}</td>
+              <td><strong>${name}</strong>${code}</td>
               <td><span class="badge ${badge}" style="text-transform:none;">${p.status}</span></td>
-              <td>${monitoringHtml || '-'}</td>
+              <td>${teraText}</td>
               <td>${p.lokasi||''}${p.noSeri? ' · ' + p.noSeri : ''}</td>
               <td class="compact-actions">${isAdmin?`<button class="btn" onclick="event.stopPropagation(); openPeralatanForm(${JSON.stringify(p).replace(/'/g,"&apos;")});">Ubah</button><button class="btn" onclick="event.stopPropagation(); deletePeralatan('${p.id}');">Hapus</button>`:''}</td>
             </tr>`;
@@ -1792,14 +1414,20 @@ function renderPeralatan(){
         </tbody>
       </table>`;
   } else {
-    list.innerHTML = items.map((p,i)=>{
+    list.innerHTML = items.map(p=>{
       const badge = p.status==='aktif' ? 'badge-ok' : p.status==='rusak' ? 'badge-warn' : 'badge-idle';
-      const subLine = [p.merk, p.model, p.jenis, p.kapasitas].filter(Boolean).join(' · ');
-      const monitoringHtml = equipmentExpiryChipsHtml(p);
+      const teraDays = daysUntil(p.teraExpired);
+      let teraChip = '';
+      if(teraDays !== null){
+        const cls = teraDays<=0 ? 'badge-warn' : teraDays<=30 ? 'badge-warn' : teraDays<=60 ? 'badge-idle' : 'badge-ok';
+        const text = teraDays<=0 ? `Tera lewat ${Math.abs(teraDays)} hari` : `Tera ${teraDays} hari lagi`;
+        teraChip = `<span class="badge ${cls}" style="text-transform:none;">${text}</span>`;
+      }
+      const subLine = [p.merk, p.model, p.jenisAlat, p.kapasitas].filter(Boolean).join(' · ');
       return `<div class="item-card" onclick='openPeralatanAction("${p.id}")' style="cursor:pointer;">
           <div class="item-row">
             <div style="display:flex; gap:12px; align-items:center;">
-              <div class="fleet-number">${i+1}</div>${p.photo ? `<img class="veh-thumb" src="${p.photo}" alt="${p.namaAlat}">` : `<div style="width:64px; height:44px; border-radius:8px; background:var(--surface2); border:1px solid rgba(7,18,36,0.04)"></div>`}
+              ${p.photo ? `<img class="veh-thumb" src="${p.photo}" alt="${p.namaAlat}">` : `<div style="width:64px; height:44px; border-radius:8px; background:var(--surface2); border:1px solid rgba(7,18,36,0.04)"></div>`}
               <div>
                 <div class="item-title" style="font-family:var(--font-display); font-size:15.5px; color:var(--primary); margin-bottom:4px;">${p.namaAlat}</div>
                 <div class="item-row" style="gap:8px; align-items:center;">${p.kodeAlat?`<span class="plate">${p.kodeAlat}</span>`:''}<span class="badge ${badge}">${p.status}</span></div>
@@ -1811,79 +1439,10 @@ function renderPeralatan(){
               <div class="item-sub">${p.noSeri||''}</div>
             </div>
           </div>
-          ${monitoringHtml ? `<div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">${monitoringHtml}</div>` : ''}
+          ${teraChip ? `<div style="margin-top:10px;">${teraChip}</div>` : ''}
         </div>`;
     }).join('');
   }
-}
-
-function renderROBox(){
-  const list = document.getElementById('roBoxList');
-  const q = (document.getElementById('searchROBox') && document.getElementById('searchROBox').value || '').toLowerCase().trim();
-  if(!list) return;
-  const items = q ? DB.roBox.filter(p=>{
-    const hay = ((p.namaAlat||'') + ' ' + (p.kodeAlat||'') + ' ' + (p.noSeri||'') + ' ' + (p.merk||'')).toLowerCase();
-    return hay.includes(q);
-  }) : DB.roBox;
-  if(!items.length){
-    list.innerHTML = `<div class="empty-state"><p>Belum ada RO Box.<br>Tambahkan RO Box pertama untuk mulai mengelola datanya.</p></div>`;
-    return;
-  }
-  if(compactView){
-    list.innerHTML = `<table class="compact-table"><thead><tr><th>No.</th><th>Kode / Nama RO Box</th><th>Status</th><th>Monitoring</th><th>Lokasi / Seri</th><th style="width:140px">Aksi</th></tr></thead><tbody>${items.map((p,i)=>{
-      const badge = p.status==='aktif' ? 'badge-ok' : p.status==='rusak' ? 'badge-warn' : 'badge-idle';
-      return `<tr onclick='openROBoxAction("${p.id}")' style="cursor:pointer;"><td><strong>${p.namaAlat||'-'}</strong>${p.kodeAlat?' · '+p.kodeAlat:''}</td><td><span class="badge ${badge}" style="text-transform:none;">${p.status||'-'}</span></td><td>${equipmentExpiryChipsHtml(p)||'-'}</td><td>${p.lokasi||''}${p.noSeri?' · '+p.noSeri:''}</td><td class="compact-actions">${canEditSection('ro-box')?`<button class="btn" onclick="event.stopPropagation(); openROBoxForm(${JSON.stringify(p).replace(/'/g,"&apos;")});">Ubah</button><button class="btn" onclick="event.stopPropagation(); deleteROBox('${p.id}');">Hapus</button>`:''}</td></tr>`;
-    }).join('')}</tbody></table>`;
-    return;
-  }
-  list.innerHTML = items.map((p,i)=>{
-    const badge = p.status==='aktif' ? 'badge-ok' : p.status==='rusak' ? 'badge-warn' : 'badge-idle';
-    const subLine = [p.merk, p.model, p.jenisAlat, p.kapasitas].filter(Boolean).join(' · ');
-    const monitoringHtml = equipmentExpiryChipsHtml(p);
-    return `<div class="item-card" onclick='openROBoxAction("${p.id}")' style="cursor:pointer;"><div class="item-row"><div style="display:flex; gap:12px; align-items:center;">${p.photo?`<img class="veh-thumb" src="${p.photo}" alt="${p.namaAlat}">`:'<div class="veh-icon" aria-hidden="true">+</div>'}<div><div class="item-title" style="font-family:var(--font-display); font-size:15.5px; color:var(--primary); margin-bottom:4px;">${p.namaAlat||'-'}</div><div class="item-row" style="gap:8px; align-items:center;">${p.kodeAlat?`<span class="plate">${p.kodeAlat}</span>`:''}<span class="badge ${badge}">${p.status}</span></div>
-              <div class="item-sub" style="margin-top:4px;">${subLine||'-'}</div>
-              ${p.equipmentCode?`<div class="item-sub">Kode: ${p.equipmentCode}${p.contractNumber?' · Kontrak: '+p.contractNumber:''}</div>`:''}
-            </div>
-          </div>
-          <div style="text-align:right;">
-            <div class="item-sub">${p.lokasi||''}</div>
-            <div class="item-sub">${p.noSeri||''}</div>
-          </div>
-        </div>
-        ${monitoringHtml?`<div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">${monitoringHtml}</div>`:''}${canEditSection('ro-box')?`<div style="margin-top:8px; display:flex; gap:8px; justify-content:flex-end;"><button class="btn" onclick="event.stopPropagation(); openROBoxForm(${JSON.stringify(p).replace(/'/g,"&apos;")});">Ubah</button><button class="btn btn-danger" onclick="event.stopPropagation(); deleteROBox('${p.id}')">Hapus</button></div>`:''}</div>`;
-  }).join('');
-  if(!compactView){
-    list.querySelectorAll('.item-card').forEach((card, index)=>{
-      const row = card.querySelector('.item-row > div');
-      if(row && !row.querySelector('.fleet-number')) row.insertAdjacentHTML('afterbegin', `<div class="fleet-number">${index+1}</div>`);
-    });
-  }
-}
-
-function deleteROBox(id){ roBoxMode = true; deletePeralatan(id); }
-
-function equipmentExpiryChipsHtml(p){
-  const entries = [];
-  const items = [
-    { date: p.ptfiTagExpired, label: 'PTFI TAGGING', warnThreshold: 60 },
-    { date: p.suketExpiredDate, label: 'SUKET', warnThreshold: 60 },
-    { date: p.calibrationExpiredDate, label: 'Calibration', warnThreshold: 60 },
-    { date: p.teraExpired, label: 'Tera', warnThreshold: 30 }
-  ];
-
-  items.forEach(({date, label, warnThreshold}) => {
-    if(!date) return;
-    const days = daysUntil(date);
-    if(days === null) return;
-    let cls = 'badge-ok';
-    if(days <= 0) cls = 'badge-warn';
-    else if(days <= warnThreshold) cls = 'badge-warn';
-    else if(days <= warnThreshold * 2) cls = 'badge-idle';
-    const text = days <= 0 ? `${label} lewat ${Math.abs(days)} hari` : `${label} ${days} hari lagi`;
-    entries.push(`<span class="badge ${cls}" style="text-transform:none;">${text}</span>`);
-  });
-
-  return entries.join('');
 }
 
 /* EXP days helper: null date -> null, else integer days remaining (negative = expired) */
@@ -1900,19 +1459,11 @@ function expChip(label, dateStr){
   const days = daysUntil(dateStr);
   if(days === null) return '';
   let cls = 'badge-ok';
-  // SUKET should warn earlier (60 days) — detect by label containing 'suket'
-  const low = String(label || '').toLowerCase();
-  if(low.includes('suket') || low.includes('izin') || low.includes('b3')){
-    if(days <= 0) cls = 'badge-warn';
-    else if(days <= 60) cls = 'badge-warn';
-    else if(days <= 120) cls = 'badge-idle';
-  } else {
-    if(days <= 0) cls = 'badge-warn';
-    else if(days <= 30) cls = 'badge-warn';
-    else if(days <= 60) cls = 'badge-idle';
-  }
+  if(days <= 0) cls = 'badge-warn';
+  else if(days <= 30) cls = 'badge-warn';
+  else if(days <= 60) cls = 'badge-idle';
   const text = days <= 0 ? `${label} lewat ${Math.abs(days)}h` : `${label} ${days}h lagi`;
-  return `<span class="badge ${cls}" style="text-transform:none;">${badgeIconHTML(label)} ${text}</span>`;
+  return `<span class="badge ${cls}" style="text-transform:none;">${badgeIconHTML('doc')} ${text}</span>`;
 }
 
 /* PTFI TAGGING adalah indikator utama. Kalau TAG dalam zona waspada
@@ -1945,8 +1496,6 @@ function getPrimaryDoc(v){
    + interval (KM dan/atau hari) yang diisi di form kendaraan.
    Mengembalikan null kalau interval belum diisi atau belum pernah servis. */
 function getMaintenanceDue(v){
-
-
   if(!v.intervalKmServis && !v.intervalHariServis) return null;
   const vehicleServices = DB.services.filter(s=>s.vehicleId===v.id).sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
   const lastService = vehicleServices[0];
@@ -1956,7 +1505,7 @@ function getMaintenanceDue(v){
   if(v.intervalHariServis){
     const d = new Date(lastService.tanggal + 'T00:00:00');
     d.setDate(d.getDate() + v.intervalHariServis);
-    const dateStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+    const dateStr = d.toISOString().slice(0,10);
     dueByDate = { date: dateStr, days: daysUntil(dateStr) };
   }
   if(v.intervalKmServis && lastService.km){
@@ -2016,7 +1565,7 @@ function badgeIconHTML(key){
     case 'warn':
       return `<svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 9v4"></path><path d="M12 17h.01"></path><path d="M10.29 3.86 1.82 18.14A2 2 0 0 0 3.6 21h16.8a2 2 0 0 0 1.78-2.86L13.71 3.86a2 2 0 0 0-3.42 0z"></path></svg>`;
     case 'open':
-      return `<svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4"></path><path d="M12 16.5v.01"></path></svg>`;
+      return `<svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4"></path><path d="M12 16h.01"></path></svg>`;
     case 'doc':
     default:
       return `<svg class="badge-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>`;
@@ -2027,9 +1576,8 @@ function primaryDocChip(v){
   const doc = getPrimaryDoc(v);
   if(!doc) return '';
   let cls = 'badge-ok';
-  const thresh = (doc.key==='suket' || doc.key==='ijinb3') ? 60 : 30;
   if(doc.days <= 0) cls = 'badge-warn';
-  else if(doc.days <= thresh) cls = 'badge-warn';
+  else if(doc.days <= 30) cls = 'badge-warn';
   else if(doc.days <= 60) cls = 'badge-idle';
   const typeCls = doc.key ? ' badge-' + doc.key : '';
   const text = doc.days <= 0 ? `${doc.label} lewat ${Math.abs(doc.days)} hari` : `${doc.label} ${doc.days} hari lagi`;
@@ -2083,11 +1631,7 @@ function renderVehicles(){
         </tbody>
       </table>`;
   } else {
-    // display total count
-    const totalShown = filteredVehicles.length;
-    const totalEl = document.getElementById('armadaTotal'); if(totalEl) totalEl.textContent = `Total ${totalShown}`;
-    list.innerHTML = filteredVehicles.map((v,i)=>{
-      const idx = i+1;
+    list.innerHTML = filteredVehicles.map(v=>{
       const badge = v.status==='aktif' ? 'badge-ok' : v.status==='perbaikan' ? 'badge-warn' : 'badge-idle';
       const lastKm = DB.kmLogs.filter(k=>k.vehicleId===v.id).sort((a,b)=>b.tanggal.localeCompare(a.tanggal))[0];
       const chip = primaryDocChip(v);
@@ -2095,11 +1639,10 @@ function renderVehicles(){
       return `<div class="item-card" onclick='openVehicleAction("${v.id}")' style="cursor:pointer;">
         <div class="item-row">
           <div style="display:flex; gap:12px; align-items:center;">
-            <div class="fleet-number">${idx}</div>
             <div>${vehicleIcon(v)}</div>
             <div>
               ${v.equipmentName ? `<div class="item-title" style="font-family:var(--font-display); font-size:15.5px; color:var(--primary); margin-bottom:4px;">${v.equipmentName}</div>` : ''}
-              <div class="item-row" style="gap:8px; align-items:center;"><span class="plate">${v.plat}</span><span class="badge ${badge}">${v.status}</span></div>
+              <div class="item-row" style="gap:8px;"><span class="plate">${v.plat}</span><span class="badge ${badge}">${v.status}</span></div>
               <div class="item-sub" style="margin-top:4px;">${subLine||'-'}</div>
               ${v.equipmentCode?`<div class="item-sub">Kode: ${v.equipmentCode}${v.contractNumber?' · Kontrak: '+v.contractNumber:''}</div>`:''}
             </div>
@@ -2115,85 +1658,736 @@ function renderVehicles(){
   }
 }
 
+function populateVehicleSelect(){
+  const sel = document.getElementById('kmVehicleSelect');
+  const current = sel.value;
+  sel.innerHTML = DB.vehicles.map(v=>`<option value="${v.id}">${v.plat} — ${v.equipmentName||v.jenis||v.merk||''}</option>`).join('');
+  if(current) sel.value = current;
+  renderKmHistory();
+}
+
+/* ============================================================
+   KM LOGS
+   ============================================================ */
+function submitKm(){
+  if(!isAdmin){ showToast('Hanya admin yang dapat mengedit data', 'err'); return; }
+  const vehicleId = document.getElementById('kmVehicleSelect').value;
+  const km = parseInt(document.getElementById('kmInput').value, 10);
+  if(!vehicleId){ showToast('Tambahkan kendaraan dulu', 'err'); return; }
+  if(!km || km < 0){ showToast('Isi angka KM yang valid', 'err'); return; }
+  const liter = parseFloat(document.getElementById('kmLiter').value) || 0;
+  const biayaBbm = parseInt(document.getElementById('kmBiayaBbm').value, 10) || 0;
+  DB.kmLogs.push({
+    id: uid(), vehicleId, km, tanggal: todayStr(),
+    catatan: document.getElementById('kmNote').value.trim(),
+    dicatatOleh: currentUserName,
+    liter, biayaBbm
+  });
+  document.getElementById('kmInput').value = '';
+  document.getElementById('kmLiter').value = '';
+  document.getElementById('kmBiayaBbm').value = '';
+  document.getElementById('kmNote').value = '';
+  renderAll(); saveToSheet();
+  showToast('KM tersimpan', 'ok');
+}
+
+function openKmForm(existing){
+  const ex = existing || null;
+  if(!isAdmin){ showToast('Hanya admin yang dapat mengedit data', 'err'); return; }
+  if(!DB.vehicles.length){ showToast('Tambahkan kendaraan dulu', 'err'); return; }
+  const selOptions = DB.vehicles.map(v=>`<option value="${v.id}" ${ex && v.id===ex.vehicleId ? 'selected' : ''}>${v.plat} — ${v.equipmentName||''}</option>`).join('');
+  openSheet(`
+    <div class="sheet-head"><div class="sheet-title">${ex? 'Ubah KM' : 'Catat KM'}</div><div class="icon-btn" onclick="closeSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></div></div>
+    <div class="field"><label>Kendaraan</label><select id="kmVehicleSelectForm">${selOptions}</select></div>
+    <div class="field-row"><div class="field"><label>Tanggal</label><input id="kmTanggal" type="date" value="${ex? ex.tanggal : todayStr()}"></div><div class="field"><label>KM</label><input id="kmValue" type="number" value="${ex? ex.km||'' : ''}"></div></div>
+    <div class="field-row"><div class="field"><label>Liter BBM</label><input id="kmLiterForm" type="number" value="${ex? ex.liter||'' : ''}"></div><div class="field"><label>Biaya BBM</label><input id="kmBiayaBbmForm" type="number" value="${ex? ex.biayaBbm||'' : ''}"></div></div>
+    <div class="field"><label>Catatan</label><input id="kmNoteForm" value="${ex? ex.catatan||'' : ''}"></div>
+    <div style="display:flex; gap:8px;"><button class="btn btn-primary btn-full" onclick="saveKm('${ex? ex.id : ''}')">Simpan</button>${ex? `<button class="btn btn-danger" onclick="deleteKm('${ex.id}')">Hapus</button>` : ''}</div>
+  `);
+}
+
+function saveKm(id){
+  if(!isAdmin){ showToast('Hanya admin yang dapat mengedit data', 'err'); return; }
+  const vehicleId = document.getElementById('kmVehicleSelectForm').value;
+  const km = parseInt(document.getElementById('kmValue').value,10);
+  if(!vehicleId || (!km && km!==0)){ showToast('Isi KM dengan angka valid', 'err'); return; }
+  const payload = { vehicleId, km, tanggal: document.getElementById('kmTanggal').value || todayStr(), catatan: document.getElementById('kmNoteForm').value.trim(), dicatatOleh: currentUserName, liter: parseFloat(document.getElementById('kmLiterForm').value)||0, biayaBbm: parseInt(document.getElementById('kmBiayaBbmForm').value,10)||0 };
+  if(id){ const e = DB.kmLogs.find(x=>x.id===id); if(e) Object.assign(e, payload); }
+  else { DB.kmLogs.push({ id: uid(), ...payload }); }
+  closeSheet(); renderAll(); saveToSheet(); showToast('KM disimpan', 'ok');
+}
+
+function openKmAction(id){ const k = DB.kmLogs.find(x=>x.id===id); if(!k) return; if(isAdmin) openKmForm(k); else { openSheet(`<div class="sheet-head"><div class="sheet-title">Detail KM</div><div class="icon-btn" onclick="closeSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></div></div><div class="field-row"><div class="field"><label>KM</label><div class="readonly-value">${k.km}</div></div><div class="field"><label>Tanggal</label><div class="readonly-value">${k.tanggal}</div></div></div><div class="field"><label>Catatan</label><div class="readonly-value">${k.catatan||'-'}</div></div>`); } }
+
+function deleteKm(id){ if(!isAdmin){ showToast('Hanya admin yang dapat menghapus data', 'err'); return; } openSheet(`<div class="sheet-head"><div class="sheet-title">Konfirmasi hapus KM</div><div class="icon-btn" onclick="closeSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></div></div><p>Hapus catatan KM ini?</p><div style="display:flex; gap:8px;"><button class="btn" onclick="closeSheet()">Batal</button><button class="btn btn-danger" onclick="performDeleteKm('${id}')">Hapus</button></div>`); }
+
+function performDeleteKm(id){ if(!isAdmin){ showToast('Hanya admin yang dapat menghapus data', 'err'); return; } DB.kmLogs = DB.kmLogs.filter(x=>x.id!==id); closeSheet(); saveToSheet(); renderAll(); showToast('Catatan KM dihapus', 'ok'); }
+
 function renderKmHistory(){
+  const vehicleId = document.getElementById('kmVehicleSelect').value;
   const list = document.getElementById('kmHistoryList');
-  if(!list) return;
-  const vehicleSelect = document.getElementById('kmVehicleSelect');
-  const selectedVehicleId = vehicleSelect ? vehicleSelect.value : '';
-  const searchInput = document.getElementById('searchKM');
-  const q = searchInput ? searchInput.value.toLowerCase().trim() : '';
-  let items = DB.kmLogs.filter(k=>!selectedVehicleId || k.vehicleId===selectedVehicleId);
+  const q = (document.getElementById('searchKM') && document.getElementById('searchKM').value || '').toLowerCase().trim();
+  let logs = DB.kmLogs.filter(k=>k.vehicleId===vehicleId).sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
   if(q){
-    items = items.filter(k=>{
-      const v = DB.vehicles.find(x=>x.id===k.vehicleId);
-      const hay = ((v?.plat||'')+' '+(v?.equipmentName||'')+' '+(k.catatan||'')).toLowerCase();
+    logs = logs.filter(k=>((k.catatan||'') + ' ' + (k.dicatatOleh||'')).toLowerCase().includes(q) || String(k.km||'').includes(q) || (DB.vehicles.find(v=>v.id===k.vehicleId)||{}).plat.toLowerCase().includes(q));
+  }
+  const v = DB.vehicles.find(x=>x.id===vehicleId);
+  // update KM screen title to include equipment name like reports
+  const kmTitleEl = document.querySelector('#screen-km .section-title');
+  if(kmTitleEl){ kmTitleEl.textContent = v ? `Catat KM — ${v.equipmentName} (${v.plat||''})` : 'Catat KM'; }
+  if(!logs.length){
+    list.innerHTML = `<div class="empty-state"><p>Belum ada catatan KM untuk kendaraan ini.</p></div>`;
+    return;
+  }
+  list.innerHTML = logs.map(k=>`
+    <div class="item-card" onclick="openKmAction('${k.id}')" style="cursor:pointer;">
+      <div class="item-row">
+        <div>
+          <div class="item-title" style="font-family:var(--font-mono);">${v? (v.equipmentName + ' · '): ''}${k.km.toLocaleString('id-ID')} km</div>
+          <div class="item-sub">${k.catatan || '—'}</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="item-sub">${fmtDate(k.tanggal)}</div>
+          <div class="item-sub">${k.dicatatOleh||''}</div>
+        </div>
+      </div>
+      ${isAdmin? `<div style="margin-top:8px; display:flex; gap:8px; justify-content:flex-end;"><button class="btn" onclick="event.stopPropagation(); openKmForm(${JSON.stringify(k).replace(/'/g,"&apos;")});">Ubah</button><button class="btn btn-danger" onclick="event.stopPropagation(); deleteKm('${k.id}')">Hapus</button></div>` : ''}
+    </div>`).join('');
+}
+
+/* ============================================================
+   SERVICE HISTORY
+   ============================================================ */
+function openServiceForm(){
+  // open form for new service or editing if an object is passed
+  const existing = arguments[0] || null;
+  if(!isAdmin){ showToast('Hanya admin yang dapat mengedit data', 'err'); return; }
+  if(!DB.vehicles.length){ showToast('Tambahkan kendaraan dulu', 'err'); return; }
+  const selOptions = DB.vehicles.map(v=>`<option value="${v.id}" ${existing && v.id===existing.vehicleId ? 'selected' : ''}>${v.plat} — ${v.equipmentName||''}</option>`).join('');
+  openSheet(`
+    <div class="sheet-head">
+      <div class="sheet-title">${existing? 'Ubah servis' : 'Catat servis'}</div>
+      <div class="icon-btn" onclick="closeSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+    </div>
+    <div class="field"><label>Kendaraan</label>
+      <select id="sVehicle">${selOptions}</select>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Tanggal</label><input id="sTanggal" type="date" value="${existing? existing.tanggal : todayStr()}"></div>
+      <div class="field"><label>KM saat servis</label><input id="sKm" type="number" placeholder="cth. 45210" value="${existing && existing.km? existing.km : ''}"></div>
+    </div>
+    <div class="field"><label>Jenis servis</label><input id="sJenis" placeholder="cth. Servis berkala / Ganti oli / Perbaikan rem" value="${existing? existing.jenis||'' : ''}"></div>
+    <div class="field"><label>Item / suku cadang diganti</label><textarea id="sItem" placeholder="cth. Oli mesin, filter oli, filter udara">${existing? existing.item||'' : ''}</textarea>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Bengkel</label><input id="sBengkel" placeholder="cth. Auto2000 Manyar" value="${existing? existing.bengkel||'' : ''}"></div>
+      <div class="field"><label>Biaya (Rp)</label><input id="sBiaya" type="number" placeholder="0" value="${existing? existing.biaya||0 : 0}"></div>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-primary btn-full" onclick="saveService('${existing? existing.id : ''}')">Simpan servis</button>
+      ${existing? `<button class="btn" onclick="openServiceDetail(${existing? JSON.stringify(existing).replace(/'/g,"&apos;") : ''})">Lihat</button>` : ''}
+    </div>
+    ${existing? `<div style="margin-top:8px;"><button class="btn btn-danger btn-full" onclick="deleteService('${existing.id}')">Hapus servis</button></div>` : ''}
+  `);
+
+  // update sheet title to include selected equipment name and attach listener
+  const setServiceSheetTitle = ()=>{
+    const sel = document.getElementById('sVehicle'); if(!sel) return;
+    const vv = DB.vehicles.find(x=>x.id===sel.value);
+    const titleEl = document.querySelector('#sheetContent .sheet-title');
+    if(titleEl) titleEl.textContent = vv ? `${existing? 'Ubah servis' : 'Catat servis'} — ${vv.equipmentName} (${vv.plat||''})` : (existing? 'Ubah servis' : 'Catat servis');
+  };
+  setServiceSheetTitle();
+  const selEl = document.getElementById('sVehicle'); if(selEl) selEl.addEventListener('change', setServiceSheetTitle);
+}
+
+function saveService(id){
+  if(!isAdmin){ showToast('Hanya admin yang dapat mengedit data', 'err'); return; }
+  const vehicleId = document.getElementById('sVehicle').value;
+  const jenis = document.getElementById('sJenis').value.trim();
+  if(!jenis){ showToast('Isi jenis servis', 'err'); return; }
+  const payload = {
+    vehicleId,
+    tanggal: document.getElementById('sTanggal').value || todayStr(),
+    km: parseInt(document.getElementById('sKm').value,10) || null,
+    jenis, item: document.getElementById('sItem').value.trim(),
+    bengkel: document.getElementById('sBengkel').value.trim(),
+    biaya: parseInt(document.getElementById('sBiaya').value,10) || 0,
+    dicatatOleh: currentUserName
+  };
+  if(id){
+    const s = DB.services.find(x=>x.id===id);
+    if(s) Object.assign(s, payload);
+  } else {
+    DB.services.push({ id: uid(), ...payload });
+  }
+  closeSheet(); renderAll(); saveToSheet();
+  showToast('Servis tersimpan', 'ok');
+}
+
+function openServiceAction(id){
+  const s = DB.services.find(x=>x.id===id);
+  if(!s) return;
+  if(isAdmin) openServiceForm(s); else {
+    openSheet('<div class="sheet-head"><div class="sheet-title">Detail Servis</div><div class="icon-btn" onclick="closeSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></div></div>'+
+      `<div class="field"><label>Kendaraan</label><div class="readonly-value">${(DB.vehicles.find(v=>v.id===s.vehicleId)||{}).plat||''}</div></div>`+
+      `<div class="field-row"><div class="field"><label>Tanggal</label><div class="readonly-value">${s.tanggal}</div></div><div class="field"><label>KM</label><div class="readonly-value">${s.km||'-'}</div></div></div>`+
+      `<div class="field"><label>Jenis</label><div class="readonly-value">${s.jenis}</div></div><div class="field"><label>Item</label><div class="readonly-value">${s.item||'-'}</div></div>`+
+      `<div class="field-row"><div class="field"><label>Bengkel</label><div class="readonly-value">${s.bengkel||''}</div></div><div class="field"><label>Biaya</label><div class="readonly-value">${s.biaya?('Rp '+s.biaya.toLocaleString('id-ID')):'-'}</div></div></div>`
+    );
+  }
+}
+
+function deleteService(id){
+  if(!isAdmin){ showToast('Hanya admin yang dapat menghapus data', 'err'); return; }
+  openSheet(`<div class="sheet-head"><div class="sheet-title">Konfirmasi hapus servis</div><div class="icon-btn" onclick="closeSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></div></div><p>Hapus catatan servis ini?</p><div style="display:flex; gap:8px;"><button class="btn" onclick="closeSheet()">Batal</button><button class="btn btn-danger" onclick="performDeleteService('${id}')">Hapus</button></div>`);
+}
+
+function performDeleteService(id){
+  if(!isAdmin){ showToast('Hanya admin yang dapat menghapus data', 'err'); return; }
+  DB.services = DB.services.filter(s=>s.id!==id);
+  closeSheet(); saveToSheet(); renderAll(); showToast('Servis dihapus', 'ok');
+}
+
+function renderServices(){
+  const list = document.getElementById('serviceList');
+  const q = (document.getElementById('searchService') && document.getElementById('searchService').value || '').toLowerCase().trim();
+  let items = [...DB.services].sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+  if(q){
+    items = items.filter(s=>{
+      const v = DB.vehicles.find(x=>x.id===s.vehicleId) || {};
+      const hay = ((v.plat||'') + ' ' + (v.equipmentName||'') + ' ' + (s.jenis||'') + ' ' + (s.item||'') + ' ' + (s.bengkel||'')).toLowerCase();
       return hay.includes(q);
     });
   }
-  items.sort((a,b)=>String(b.tanggal||'').localeCompare(String(a.tanggal||'')));
-  list.innerHTML = items.length ? items.map(k=>{
-    const v = DB.vehicles.find(x=>x.id===k.vehicleId);
-    return `<div class="item-card"><div class="item-row"><div><div class="item-title">${v?.plat||'Kendaraan'} — ${k.km?.toLocaleString('id-ID')||0} km</div><div class="item-sub">${fmtDate(k.tanggal)}${k.catatan?' · '+k.catatan:''}</div></div>${canEditSection('km')?`<div style="display:flex; gap:8px;"><button class="btn" onclick="openKmForm(${JSON.stringify(k).replace(/'/g,"&apos;")})">Ubah</button><button class="btn btn-danger" onclick="deleteKm('${k.id}')">Hapus</button></div>`:''}</div></div>`;
-  }).join('') : '<div class="empty-state"><p>Belum ada riwayat KM.</p></div>';
+  if(!items.length){
+    list.innerHTML = `<div class="empty-state"><p>Belum ada riwayat servis.</p></div>`;
+    return;
+  }
+  list.innerHTML = items.map(s=>{
+    const v = DB.vehicles.find(x=>x.id===s.vehicleId);
+    return `<div class="item-card" onclick='openServiceAction("${s.id}")' style="cursor:pointer;">
+      <div class="item-row">
+        <div style="display:flex; gap:12px; align-items:center;">
+          ${vehicleIcon(v)}
+          <div>
+            <div class="item-row" style="gap:8px;"><span class="plate">${v?v.plat:'?'}</span><span class="item-title">${v? (v.equipmentName + ' · ' + s.jenis) : s.jenis}</span></div>
+            <div class="item-sub">${s.item || '—'}</div>
+            <div class="item-sub">${s.bengkel||''}${s.km?' · '+s.km.toLocaleString('id-ID')+' km':''}</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="item-sub">${fmtDate(s.tanggal)}</div>
+          ${s.biaya?`<div class="item-sub" style="color:var(--text);">Rp ${s.biaya.toLocaleString('id-ID')}</div>`:''}
+        </div>
+      </div>
+      ${isAdmin? `<div style="margin-top:8px; display:flex; gap:8px; justify-content:flex-end;"><button class="btn" onclick="event.stopPropagation(); openServiceForm(${JSON.stringify(s).replace(/'/g,"&apos;")});">Ubah</button><button class="btn btn-danger" onclick="event.stopPropagation(); deleteService('${s.id}')">Hapus</button></div>` : ''}
+    </div>`;
+  }).join('');
 }
 
+/* ============================================================
+   ABNORMAL REPORTS
+   ============================================================ */
+function openReportForm(existing){
+  const ex = existing || null;
+  if(!isAdmin){ showToast('Hanya admin yang dapat mengedit data', 'err'); return; }
+  if(!DB.vehicles.length){ showToast('Tambahkan kendaraan dulu', 'err'); return; }
+  const selOptions = DB.vehicles.map(v=>`<option value="${v.id}" ${ex && v.id===ex.vehicleId ? 'selected' : ''}>${v.plat}</option>`).join('');
+  openSheet(`
+    <div class="sheet-head">
+      <div class="sheet-title">${ex? 'Ubah Laporan' : 'Laporan abnormal'}</div>
+      <div class="icon-btn" onclick="closeSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+    </div>
+    <div class="field"><label>Kendaraan</label>
+      <select id="rVehicle">${selOptions}</select>
+    </div>
+    <div class="field"><label>Tingkat</label>
+      <select id="rTingkat">
+        <option value="ringan" ${ex && ex.tingkat==='ringan' ? 'selected' : ''}>Ringan</option>
+        <option value="sedang" ${ex && ex.tingkat==='sedang' ? 'selected' : ''}>Sedang</option>
+        <option value="berat" ${ex && ex.tingkat==='berat' ? 'selected' : ''}>Berat</option>
+      </select>
+    </div>
+    <div class="field"><label>Deskripsi masalah</label><textarea id="rDesk" placeholder="cth. Getar mesin saat idle, suara kasar dari roda depan kiri">${ex? ex.deskripsi||'' : ''}</textarea></div>
+    <div class="field"><label>Link foto (opsional)</label><input id="rFoto" placeholder="Tempel link Google Drive foto" value="${ex? ex.fotoLink||'' : ''}"></div>
+    <div style="display:flex; gap:8px;">
+      <button class="btn btn-primary btn-full" onclick="saveReport('${ex? ex.id : ''}')">${ex? 'Simpan perubahan' : 'Kirim laporan'}</button>
+      ${ex? `<button class="btn" onclick="openReportDetail('${ex.id}')">Lihat</button>` : ''}
+    </div>
+    ${ex? `<div style="margin-top:8px;"><button class="btn btn-danger btn-full" onclick="deleteReport('${ex.id}')">Hapus laporan</button></div>` : ''}
+  `);
+}
+
+function saveReport(id){
+  if(!isAdmin){ showToast('Hanya admin yang dapat mengedit data', 'err'); return; }
+  const desk = document.getElementById('rDesk').value.trim();
+  if(!desk){ showToast('Isi deskripsi masalah', 'err'); return; }
+  const payload = {
+    vehicleId: document.getElementById('rVehicle').value,
+    tingkat: document.getElementById('rTingkat').value,
+    deskripsi: desk,
+    fotoLink: document.getElementById('rFoto').value.trim(),
+    dilaporkanOleh: currentUserName,
+    tanggal: todayStr(),
+    status: 'open'
+  };
+  if(id){
+    const r = DB.reports.find(x=>x.id===id);
+    if(r) Object.assign(r, payload);
+  } else {
+    DB.reports.push({ id: uid(), downtimeJam: 0, ...payload });
+  }
+  closeSheet(); renderAll(); saveToSheet();
+  showToast('Laporan tersimpan', 'ok');
+}
+
+function deleteReport(id){
+  if(!isAdmin){ showToast('Hanya admin yang dapat menghapus data', 'err'); return; }
+  openSheet(`<div class="sheet-head"><div class="sheet-title">Konfirmasi hapus laporan</div><div class="icon-btn" onclick="closeSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></div></div><p>Hapus laporan ini?</p><div style="display:flex; gap:8px;"><button class="btn" onclick="closeSheet()">Batal</button><button class="btn btn-danger" onclick="performDeleteReport('${id}')">Hapus</button></div>`);
+}
+
+function performDeleteReport(id){
+  if(!isAdmin){ showToast('Hanya admin yang dapat menghapus data', 'err'); return; }
+  DB.reports = DB.reports.filter(r=>r.id!==id);
+  closeSheet(); saveToSheet(); renderAll(); showToast('Laporan dihapus', 'ok');
+}
+
+function toggleReportStatus(id){
+  if(!isAdmin){ showToast('Hanya admin yang dapat mengubah status laporan', 'err'); return; }
+  const r = DB.reports.find(x=>x.id===id);
+  if(r.status==='open'){
+    const jamEl = document.getElementById('rCloseDowntime');
+    r.downtimeJam = jamEl ? (Number(jamEl.value) || 0) : (r.downtimeJam||0);
+    r.status = 'selesai';
+  } else {
+    r.status = 'open';
+  }
+  closeSheet(); renderAll(); saveToSheet();
+}
+
+function openReportDetail(id){
+  const r = DB.reports.find(x=>x.id===id);
+  const v = DB.vehicles.find(x=>x.id===r.vehicleId);
+  openSheet(`
+    <div class="sheet-head">
+      <div class="sheet-title">${v? (v.equipmentName + ' — ' + (v.plat||'')) : '?'}</div>
+      <div class="icon-btn" onclick="closeSheet()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+    </div>
+    <p style="font-size:13px; color:var(--muted); margin-bottom:4px;">Dilaporkan ${fmtDate(r.tanggal)} oleh ${r.dilaporkanOleh}</p>
+    <p style="font-size:14px; line-height:1.6; margin:10px 0;">${r.deskripsi}</p>
+    ${r.fotoLink ? `<a href="${r.fotoLink}" target="_blank" style="font-size:13px; color:var(--blue);">Lihat foto →</a>` : ''}
+    ${r.status==='open' ? `
+      <div class="field" style="margin-top:16px;"><label>Durasi downtime (jam) — diisi saat ditutup</label><input id="rCloseDowntime" type="number" min="0" value="${r.downtimeJam||''}" placeholder="cth. 6"></div>
+    ` : `
+      <p style="font-size:12px; color:var(--muted); margin-top:14px;">Downtime tercatat: ${r.downtimeJam||0} jam</p>
+    `}
+    <button class="btn btn-full" style="margin-top:8px;" onclick="toggleReportStatus('${r.id}')">
+      Tandai sebagai ${r.status==='open'?'selesai':'terbuka lagi'}
+    </button>
+  `);
+}
+
+function setReportFilter(f){
+  reportFilter = f;
+  document.querySelectorAll('#reportFilterSeg .seg-btn').forEach(b=>b.classList.toggle('active', b.dataset.f===f));
+  renderReports();
+}
+
+function renderReports(){
+  const list = document.getElementById('reportList');
+  let items = [...DB.reports].sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+  if(reportFilter!=='all') items = items.filter(r=>r.status===reportFilter);
+  const q = (document.getElementById('searchReport') && document.getElementById('searchReport').value || '').toLowerCase().trim();
+  if(q){
+    items = items.filter(r=>{
+      const v = DB.vehicles.find(x=>x.id===r.vehicleId) || {};
+      const hay = ((v.plat||'') + ' ' + (r.deskripsi||'') + ' ' + (r.tingkat||'')).toLowerCase();
+      return hay.includes(q);
+    });
+  }
+  if(!items.length){
+    list.innerHTML = `<div class="empty-state"><p>Tidak ada laporan.</p></div>`;
+    return;
+  }
+  list.innerHTML = items.map(r=>{
+    const v = DB.vehicles.find(x=>x.id===r.vehicleId) || {};
+    const badge = r.status==='open' ? 'badge-warn' : 'badge-ok';
+    return `<div class="item-card" onclick="openReportDetail('${r.id}')" style="cursor:pointer;">
+      <div class="item-row">
+        <div style="display:flex; gap:12px; align-items:center;">
+          ${vehicleIcon(v)}
+          <div>
+            <div class="item-row" style="gap:8px; align-items:center;"><span class="plate">${v.plat||'?'}</span><span class="item-title">${v.equipmentName||''}</span><span class="badge ${badge}">${r.status}</span></div>
+            <div class="item-sub" style="margin-top:6px; color:var(--text);">${r.deskripsi.length>70?r.deskripsi.slice(0,70)+'…':r.deskripsi}</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="item-sub">${fmtDate(r.tanggal)}</div>
+          <div class="item-sub" style="text-transform:capitalize;">${r.tingkat}</div>
+        </div>
+      </div>
+      ${isAdmin? `<div style="margin-top:8px; display:flex; gap:8px; justify-content:flex-end;"><button class="btn" onclick="event.stopPropagation(); openReportForm(${JSON.stringify(r).replace(/'/g,"&apos;")});">Ubah</button><button class="btn btn-danger" onclick="event.stopPropagation(); deleteReport('${r.id}')">Hapus</button></div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+/* ============================================================
+   DASHBOARD
+   ============================================================ */
 function renderDashboard(){
-  const dashDate = document.getElementById('dashDate');
-  if(dashDate) dashDate.textContent = new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  const mVehicles = document.getElementById('mVehicles');
-  if(mVehicles) mVehicles.textContent = DB.vehicles.length;
+  document.getElementById('dashDate').textContent = new Date().toLocaleDateString('id-ID',{weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  document.getElementById('mVehicles').textContent = DB.vehicles.length;
+  document.getElementById('mOpenReports').textContent = DB.reports.filter(r=>r.status==='open').length;
+
+  const primaries = DB.vehicles.map(v=>({ v, doc: getPrimaryDoc(v) })).filter(x=>x.doc);
+  const tagUrgent = primaries.filter(x=>x.doc.label==='PTFI TAGGING' && x.doc.days<=ALERT_WINDOW).length;
+  const otherUrgent = primaries.filter(x=>x.doc.label!=='PTFI TAGGING' && x.doc.days<=ALERT_WINDOW).length;
+  document.getElementById('mTagUrgent').textContent = tagUrgent;
+  document.getElementById('mOtherUrgent').textContent = otherUrgent;
+  // additional derived metrics
+  const total = DB.vehicles.length;
+  const activeCount = DB.vehicles.filter(v=>v.status==='aktif').length;
+  const maintenanceCount = DB.vehicles.filter(v=>v.status==='perbaikan').length;
+  const inactiveCount = DB.vehicles.filter(v=>v.status==='idle').length;
+  const activePct = total? Math.round((activeCount/total)*100) : 0;
+  document.getElementById('mVehiclesSub').textContent = `${activeCount} aktif · ${activePct}%`;
+  const splitBar = document.getElementById('fleetSplitBar');
+  if(splitBar && total>0){
+    const pctActive = (activeCount/total)*100;
+    const pctIdle = (inactiveCount/total)*100;
+    const pctMaint = (maintenanceCount/total)*100;
+    splitBar.innerHTML = `<span style="width:${pctActive}%; background:var(--green);" title="${activeCount} aktif"></span><span style="width:${pctIdle}%; background:#94A3B8;" title="${inactiveCount} idle"></span><span style="width:${pctMaint}%; background:var(--red);" title="${maintenanceCount} perbaikan"></span>`;
+  } else if(splitBar){
+    splitBar.innerHTML = '';
+  }
+  document.getElementById('mTagUrgentSub').textContent = `${tagUrgent} unit Priority`;
+  document.getElementById('mOtherUrgentSub').textContent = `${otherUrgent} unit Priority`;
+  document.getElementById('mOpenReportsSub').textContent = `${DB.reports.filter(r=>r.status==='open').length} terbuka`;
+  // compute average days to primary doc expiry (for informative dashboard metric)
+  const daysList = primaries.map(x=>x.doc.days).filter(d=>typeof d==='number');
+  const avg = daysList.length ? Math.round(daysList.reduce((a,b)=>a+b,0)/daysList.length) : null;
+  document.getElementById('mAvgExpiry').textContent = avg===null ? '-' : (avg + ' hari');
+
+  const dokList = document.getElementById('dashDokumenList');
+  const urgent = primaries.filter(x=>x.doc.days<=ALERT_WINDOW)
+    .sort((a,b)=> (a.doc.label==='PTFI TAGGING'?-1:0) - (b.doc.label==='PTFI TAGGING'?-1:0) || a.doc.days - b.doc.days)
+    .slice(0,4);
+  if(!urgent.length){
+    dokList.innerHTML = `<div class="empty-state"><p>Tidak ada PTFI TAGGING/STNK/Pajak/KEUR yang mendekati expired.</p></div>`;
+  } else {
+    dokList.innerHTML = urgent.map(({v,doc})=>{
+      const urgentFlag = typeof doc.days==='number' && doc.days<=30;
+      const badgeCls = doc.days<=0 ? 'badge-warn' : urgentFlag ? 'badge-warn' : 'badge-idle';
+      const typeCls = doc.key ? ' badge-' + doc.key : '';
+      const badgeExtra = urgentFlag ? ' badge-urgent' : '';
+      const daysText = doc.days<=0 ? `Lewat ${Math.abs(doc.days)} hari` : `${doc.days} hari lagi`;
+      return `<div class="item-card" onclick="goTo('dokumen')">
+        <div class="item-row">
+          <div>
+            <div class="item-row" style="gap:8px;">${vehicleIcon(v)}<div style="display:inline-block; min-width:220px;">
+              <div class="item-row" style="gap:8px; align-items:center;"><span class="plate">${v.plat}</span><span class="badge ${badgeCls}${typeCls}${badgeExtra}" style="text-transform:none;">${doc.label}</span></div>
+              <div class="item-sub" style="margin-top:6px; font-weight:700; color:var(--text);">${v.equipmentName? v.equipmentName : '-'}</div>
+              <div class="item-sub" style="margin-top:6px; color:var(--muted);">${fmtDate(doc.date)}</div>
+            </div></div>
+          </div>
+          <div class="item-sub" style="color:${doc.days<=30?'var(--red)':'var(--text)'}; font-weight:600;">${daysText}</div>
+        </div>
+      </div>`;
+      return `<div class="item-card" onclick="goTo('dokumen')">
+        <div class="item-row">
+          <div>
+            <div class="item-row" style="gap:8px;">${vehicleIcon(v)}<div style="display:inline-block; min-width:220px;">
+              <div class="item-row" style="gap:8px; align-items:center;"><span class="plate">${v.plat}</span><span class="badge ${badgeCls}${typeCls}${badgeExtra}" style="text-transform:none;">${badgeIconHTML(doc.key)} ${doc.label}</span></div>
+              <div class="item-sub" style="margin-top:6px; font-weight:700; color:var(--text);">${v.equipmentName? v.equipmentName : '-'}</div>
+              <div class="item-sub" style="margin-top:6px; color:var(--muted);">${fmtDate(doc.date)}</div>
+            </div></div>
+          </div>
+          <div class="item-sub" style="color:${doc.days<=30?'var(--red)':'var(--text)'}; font-weight:600;">${daysText}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  const list = document.getElementById('dashReportsList');
+  const open = [...DB.reports].filter(r=>r.status==='open').sort((a,b)=>b.tanggal.localeCompare(a.tanggal)).slice(0,4);
+  if(!open.length){
+    list.innerHTML = `<div class="empty-state"><p>Tidak ada laporan terbuka. Armada dalam kondisi baik.</p></div>`;
+    return;
+  }
+  list.innerHTML = open.map(r=>{
+    const v = DB.vehicles.find(x=>x.id===r.vehicleId);
+    return `<div class="item-card" onclick="goTo('laporan')">
+      <div class="item-row">
+        <div>
+          <div class="item-row" style="gap:8px;">${vehicleIcon(v)}<div style="display:inline-block;"><div class="item-row" style="gap:8px;"><span class="plate">${v?v.plat:'?'}</span><span class="badge badge-warn">${r.tingkat}</span></div>
+          <div class="item-sub" style="margin-top:6px; color:var(--text);">${r.deskripsi.length>60?r.deskripsi.slice(0,60)+'…':r.deskripsi}</div></div></div>
+        </div>
+        <div class="item-sub">${fmtDate(r.tanggal)}</div>
+      </div>
+    </div>`;
+  }).join('');
 }
 
+/* Evaluasi kinerja: Uptime, Cost/KM, MTTR, MTBF, tren biaya, top 5 bermasalah */
 function renderEvalKpis(){
-  const mFleetTotal = document.getElementById('mFleetTotal');
-  if(mFleetTotal) mFleetTotal.textContent = DB.vehicles.length;
-  const mFleetGood = document.getElementById('mFleetGood');
-  if(mFleetGood) mFleetGood.textContent = DB.vehicles.filter(v=>v.status==='aktif').length;
-  const mFleetFindings = document.getElementById('mFleetFindings');
-  if(mFleetFindings) mFleetFindings.textContent = DB.reports.filter(r=>r.status==='open').length;
-  const mFleetBreakdown = document.getElementById('mFleetBreakdown');
-  if(mFleetBreakdown) mFleetBreakdown.textContent = DB.vehicles.filter(v=>v.status==='perbaikan').length;
+  const refDate = new Date(appRefDateStr + 'T00:00:00');
+  const monthPrefix = appRefDateStr.slice(0,7);
+
+  const activeCount = DB.vehicles.filter(v=>v.status==='aktif').length;
+  const daysElapsed = refDate.getDate();
+  const totalHoursAvailable = activeCount * daysElapsed * 24;
+  const downtimeThisMonth = DB.reports
+    .filter(r=>r.tanggal && r.tanggal.startsWith(monthPrefix))
+    .reduce((sum,r)=>sum+(r.downtimeJam||0), 0);
+  const uptimeEl = document.getElementById('mUptime');
+  const uptimeSubEl = document.getElementById('mUptimeSub');
+  if(totalHoursAvailable>0){
+    const uptimePct = Math.max(0, Math.min(100, 100 - (downtimeThisMonth/totalHoursAvailable)*100));
+    uptimeEl.textContent = uptimePct.toFixed(1) + '%';
+    uptimeSubEl.textContent = `${downtimeThisMonth}j downtime bulan ini`;
+  } else {
+    uptimeEl.textContent = '-'; uptimeSubEl.textContent = 'Data belum cukup';
+  }
+
+  const serviceCostThisMonth = DB.services.filter(s=>s.tanggal && s.tanggal.startsWith(monthPrefix)).reduce((sum,s)=>sum+(s.biaya||0),0);
+  const fuelCostThisMonth = DB.kmLogs.filter(k=>k.tanggal && k.tanggal.startsWith(monthPrefix)).reduce((sum,k)=>sum+(k.biayaBbm||0),0);
+  const totalCostThisMonth = serviceCostThisMonth + fuelCostThisMonth;
+  let totalKmThisMonth = 0;
+  DB.vehicles.forEach(v=>{
+    const logs = DB.kmLogs.filter(k=>k.vehicleId===v.id && k.tanggal && k.tanggal.startsWith(monthPrefix)).map(k=>k.km);
+    if(logs.length>=2) totalKmThisMonth += (Math.max(...logs) - Math.min(...logs));
+  });
+  const costPerKmEl = document.getElementById('mCostPerKm');
+  const costPerKmSubEl = document.getElementById('mCostPerKmSub');
+  if(totalKmThisMonth>0){
+    const costPerKm = totalCostThisMonth / totalKmThisMonth;
+    costPerKmEl.textContent = 'Rp ' + Math.round(costPerKm).toLocaleString('id-ID');
+    costPerKmSubEl.textContent = `Rp ${totalCostThisMonth.toLocaleString('id-ID')} / ${totalKmThisMonth.toLocaleString('id-ID')} km`;
+  } else {
+    costPerKmEl.textContent = '-'; costPerKmSubEl.textContent = 'Data KM belum cukup';
+  }
+
+  const closedWithDowntime = DB.reports.filter(r=>r.status==='selesai' && r.downtimeJam);
+  const mttrEl = document.getElementById('mMttr');
+  mttrEl.textContent = closedWithDowntime.length
+    ? (closedWithDowntime.reduce((s,r)=>s+r.downtimeJam,0)/closedWithDowntime.length).toFixed(1) + ' jam'
+    : '-';
+
+  const gapsByVehicle = [];
+  DB.vehicles.forEach(v=>{
+    const dates = DB.reports.filter(r=>r.vehicleId===v.id).map(r=>r.tanggal).filter(Boolean).sort();
+    if(dates.length<2) return;
+    let totalGap = 0;
+    for(let i=1;i<dates.length;i++){
+      totalGap += (new Date(dates[i]) - new Date(dates[i-1])) / 86400000;
+    }
+    gapsByVehicle.push(totalGap/(dates.length-1));
+  });
+  const mtbfEl = document.getElementById('mMtbf');
+  mtbfEl.textContent = gapsByVehicle.length
+    ? Math.round(gapsByVehicle.reduce((a,b)=>a+b,0)/gapsByVehicle.length) + ' hari'
+    : '-';
+
+  const months = [];
+  for(let i=5;i>=0;i--){
+    const d = new Date(refDate.getFullYear(), refDate.getMonth()-i, 1);
+    months.push({ key: d.toISOString().slice(0,7), label: d.toLocaleDateString('id-ID',{month:'short'}) });
+  }
+  const monthTotals = months.map(m=>{
+    const sv = DB.services.filter(s=>s.tanggal && s.tanggal.startsWith(m.key)).reduce((s,x)=>s+(x.biaya||0),0);
+    const bb = DB.kmLogs.filter(k=>k.tanggal && k.tanggal.startsWith(m.key)).reduce((s,x)=>s+(x.biayaBbm||0),0);
+    return { key: m.key, label: m.label, total: sv+bb };
+  });
+  const maxTotal = Math.max(1, ...monthTotals.map(m=>m.total));
+  const trendWrap = document.getElementById('trendChartWrap');
+  if(monthTotals.every(m=>m.total===0)){
+    trendWrap.innerHTML = `<div class="empty-state" style="padding:20px 0;"><p>Belum ada data biaya servis/BBM untuk ditampilkan.</p></div>`;
+  } else {
+    trendWrap.innerHTML = `
+      <div style="display:flex; align-items:flex-end; gap:10px; height:140px;">
+        ${monthTotals.map(m=>`
+          <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; height:100%; justify-content:flex-end;">
+            <div style="font-size:11px; color:var(--muted);">${m.total>0 ? (m.total/1000000).toFixed(1)+'jt' : ''}</div>
+            <div style="width:100%; max-width:36px; height:${Math.max(4, (m.total/maxTotal)*100)}%; background:var(--primary); border-radius:4px 4px 0 0;"></div>
+            <div style="font-size:11px; color:var(--muted); text-transform:capitalize;">${m.label}</div>
+          </div>
+        `).join('')}
+      </div>`;
+  }
+
+  const reportCounts = {};
+  DB.reports.forEach(r=>{ reportCounts[r.vehicleId] = (reportCounts[r.vehicleId]||0) + 1; });
+  const top5 = Object.entries(reportCounts)
+    .map(([vehicleId,count])=>({ v: DB.vehicles.find(x=>x.id===vehicleId), count }))
+    .filter(x=>x.v)
+    .sort((a,b)=>b.count-a.count)
+    .slice(0,5);
+  const topList = document.getElementById('topProblemList');
+  if(!top5.length){
+    topList.innerHTML = `<div class="empty-state" style="padding:20px 0;"><p>Belum ada laporan tercatat.</p></div>`;
+  } else {
+    topList.innerHTML = top5.map((x,i)=>`
+      <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 0; ${i<top5.length-1?'border-bottom:1px solid var(--border);':''}">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:12px; color:var(--muted); width:16px;">${i+1}</span>
+          <div>
+            <div style="font-size:13px; font-weight:600;">${x.v.plat}</div>
+            <div style="font-size:11px; color:var(--muted);">${x.v.equipmentName||''}</div>
+          </div>
+        </div>
+        <div style="font-size:13px; font-weight:600; color:var(--red);">${x.count} laporan</div>
+      </div>
+    `).join('');
+  }
+}
+
+/* ============================================================
+   RENDER ALL
+   ============================================================ */
+function renderAll(){
+  renderDashboard();
+  renderEvalKpis();
+  renderDokumen();
+  renderVehicles();
+  renderPeralatan();
+  populateVehicleSelect();
+  renderKmHistory();
+  renderServices();
+  renderReports();
+  // refresh search suggestions and filter options after rendering data
+  populateSearchUI();
+}
+
+/* ============================================================
+   DOKUMEN / TAGGING MONITORING — gabungan semua tanggal expired
+   dari seluruh kendaraan, diurutkan dari yang paling dekat
+   ============================================================ */
+const DOKUMEN_TYPES = [
+  { key: 'tag', label: 'PTFI TAGGING', field: 'ptfiTagExpired' },
+  { key: 'stnk', label: 'STNK', field: 'stnkExpired' },
+  { key: 'pajak', label: 'Pajak', field: 'pajakExpired' },
+  { key: 'keur', label: 'KEUR', field: 'keurExpired' },
+  { key: 'annual', label: 'Annual Inspection', field: 'annualInspExpired' }
+];
+
+function setDokumenFilter(f){
+  dokumenFilter = f;
+  document.querySelectorAll('#dokumenFilterSeg .seg-btn').forEach(b=>b.classList.toggle('active', b.dataset.f===f));
+  renderDokumen();
 }
 
 function renderDokumen(){
   const list = document.getElementById('dokumenList');
   if(!list) return;
-  list.innerHTML = DB.vehicles.length ? DB.vehicles.map(v=>`<div class="item-card"><div class="item-row"><div><div class="item-title">${v.equipmentName||v.plat||'Kendaraan'}</div><div class="item-sub">${v.plat||''}</div></div></div></div>`).join('') : '<div class="empty-state"><p>Belum ada dokumen kendaraan.</p></div>';
+  // group documents per equipment
+  const items = [];
+  DB.vehicles.forEach(v=>{
+    const docs = [];
+    DOKUMEN_TYPES.forEach(t=>{
+      const dateVal = v[t.field];
+      if(!dateVal) return;
+      docs.push({ key: t.key, label: t.label, date: dateVal, days: daysUntil(dateVal) });
+    });
+    if(dokumenFilter==='all' || dokumenFilter==='maintenance'){
+      const due = getMaintenanceDue(v);
+      if(due && due.days!==null){
+        docs.push({ key: 'maintenance', label: due.kmRemaining!==null ? `${due.label} (${due.kmRemaining<=0?'lewat':'sisa'} ${Math.abs(due.kmRemaining)}km)` : due.label, date: due.date, days: due.days });
+      }
+    }
+    if(docs.length===0) return;
+    if(dokumenFilter!=='all' && dokumenFilter!=='tera' && !docs.find(d=>d.key===dokumenFilter)) return;
+    items.push({ type: 'vehicle', id: v.id, plate: v.plat, name: v.equipmentName||'', docs });
+  });
+  if(dokumenFilter==='all' || dokumenFilter==='tera'){
+    DB.peralatan.forEach(p=>{
+      const docs = [];
+      if(p.teraExpired) docs.push({ key:'tera', label:'Tera/Uji Riksa', date: p.teraExpired, days: daysUntil(p.teraExpired) });
+      if(docs.length===0) return;
+      items.push({ type: 'peralatan', id: p.id, plate: p.kodeAlat||'', name: p.namaAlat||'', docs });
+    });
+  }
+  if(!items.length){
+    list.innerHTML = `<div class="empty-state"><p>Belum ada tanggal dokumen/tagging/tera yang diisi.<br>Isi lewat menu Armada atau Peralatan.</p></div>`;
+    return;
+  }
+  items.sort((a,b)=>{
+    const da = a.docs.map(d=>typeof d.days==='number'?d.days:9999).reduce((m,x)=>Math.min(m,x),9999);
+    const db = b.docs.map(d=>typeof d.days==='number'?d.days:9999).reduce((m,x)=>Math.min(m,x),9999);
+    return da - db;
+  });
+  window.__dokumenItems = items;
+  list.innerHTML = items.map((it,i)=>{
+    const badges = it.docs.map(d=>{
+      const urgent = (typeof d.days==='number') && d.days<=30;
+      const urgencyCls = d.days<=0 ? 'badge-warn' : urgent ? 'badge-warn' : d.days<=60 ? 'badge-idle' : 'badge-ok';
+      const extra = urgent ? ' badge-urgent' : '';
+      const typeCls = d.key ? ' badge-' + d.key : '';
+      const short = (typeof d.days==='number') ? (d.days<=0?`Lewat ${Math.abs(d.days)}h`:`${d.days}h`) : '';
+      return `<span class="badge ${urgencyCls}${typeCls}${extra}" style="margin-right:8px; font-weight:700; text-transform:none; font-size:12px;">${badgeIconHTML(d.key)} ${d.label}${short? ' · '+short : ''}</span>`;
+    }).join('');
+    const nearest = it.docs.map(d=>typeof d.days==='number'?d.days:9999).reduce((m,x)=>Math.min(m,x),9999);
+    const daysText = nearest===9999?'-':(nearest<=0?`Lewat ${Math.abs(nearest)} hari`:`${nearest} hari lagi`);
+    const openCall = it.type==='vehicle' ? `openVehicleAction("${it.id}")` : `openPeralatanAction("${it.id}")`;
+    return `<div class="item-card" onclick='${openCall}'>
+      <div class="item-row">
+        <div style="display:flex; gap:12px; align-items:center;">
+          <div class="veh-icon">${vehicleIcon(it.type==='vehicle'? DB.vehicles.find(v=>v.id===it.id) : DB.peralatan.find(p=>p.id===it.id))}</div>
+          <div style="min-width:260px;">
+            <div class="item-row" style="gap:8px; align-items:center;"><span class="plate">${it.plate}</span></div>
+            <div class="item-title" style="margin-top:6px;">${it.name? it.name : '-'}</div>
+            <div style="margin-top:8px;">${badges}</div>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="item-sub" style="color:${nearest<=30?'var(--red)':'var(--text)'}; font-weight:700;">${daysText}</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
 }
 
-function renderServices(){
-  const list = document.getElementById('serviceList');
-  if(!list) return;
-  list.innerHTML = DB.services.length ? DB.services.map(s=>`<div class="item-card"><div class="item-row"><div><div class="item-title">${s.jenis||'Servis'}</div><div class="item-sub">${fmtDate(s.tanggal)}</div></div></div></div>`).join('') : '<div class="empty-state"><p>Belum ada riwayat servis.</p></div>';
-}
-
-function renderReports(){
-  const list = document.getElementById('reportList');
-  if(!list) return;
-  list.innerHTML = DB.reports.length ? DB.reports.map(r=>`<div class="item-card"><div class="item-title">${r.deskripsi||'Laporan abnormal'}</div><div class="item-sub">${fmtDate(reportDate(r))} · ${r.status||'open'}</div></div>`).join('') : '<div class="empty-state"><p>Belum ada laporan.</p></div>';
-}
-
-function renderAll(){
-  if(typeof renderDashboard==='function') renderDashboard();
-  if(typeof renderEvalKpis==='function') renderEvalKpis();
-  if(typeof renderDokumen==='function') renderDokumen();
-  if(typeof renderVehicles==='function') renderVehicles();
-  if(typeof renderPeralatan==='function') renderPeralatan();
-  if(typeof renderROBox==='function') renderROBox();
-  if(typeof populateVehicleSelect==='function') populateVehicleSelect();
-  if(typeof renderKmHistory==='function') renderKmHistory();
-  if(typeof renderServices==='function') renderServices();
-  if(typeof renderReports==='function') renderReports();
-}
-
-// Pastikan pemuatan awal tidak gagal meskipun bahasa belum diatur.
-if(typeof applyTheme==='function') applyTheme(localStorage.getItem('fleet_theme') || 'corporate');
-
-window.addEventListener('load', ()=>{
-  const input = document.getElementById('nameInput');
-  if(input) input.focus();
+/* ============================================================
+   INIT
+   ============================================================ */
+window.addEventListener('load', () => {
+  document.getElementById('nameInput').focus();
 });
 
+/* Theme system: export CSS variables as JS themes and allow switching */
+const THEMES = {
+  corporate: {
+    '--bg':'#F4F7FB','--surface':'#FFFFFF','--surface2':'#F3F6FA','--border':'#D6E8FB',
+    '--text':'#071424','--muted':'#475569','--primary':'#2563EB','--primary-dim':'#1E40AF',
+    '--green':'#10B981','--green-bg':'#ECFDF5','--red':'#EF4444','--red-bg':'#FFF1F2'
+  },
+  light: {
+    '--bg':'#FFFFFF','--surface':'#FFFFFF','--surface2':'#FBFDFF','--border':'#E6EEF6',
+    '--text':'#0B1724','--muted':'#6B7280','--primary':'#1E40AF','--primary-dim':'#153E7A',
+    '--green':'#10B981','--green-bg':'#ECFDF5','--red':'#EF4444','--red-bg':'#FFF1F2'
+  },
+  dark: {
+    '--bg':'#0B1220','--surface':'#0F1724','--surface2':'#0B1224','--border':'#14232F',
+    '--text':'#E6EEF6','--muted':'#9AA6B2','--primary':'#60A5FA','--primary-dim':'#3B82F6',
+    '--green':'#34D399','--green-bg':'#052F1F','--red':'#F87171','--red-bg':'#2D0A0A'
+  }
+};
+
+function applyTheme(name){
+  const t = THEMES[name] || THEMES.corporate;
+  Object.keys(t).forEach(k=> document.documentElement.style.setProperty(k, t[k]));
+  localStorage.setItem('fleet_theme', name);
+  const sel = document.getElementById('themeSelect'); if(sel) sel.value = name;
+}
+
+function changeTheme(name){ applyTheme(name); }
+
+// apply saved theme on load
+const savedTheme = localStorage.getItem('fleet_theme') || 'corporate';
+applyTheme(savedTheme);
+
+// apply any image mappings in-memory (useful if DB already present)
+applyImageMappings();
 renderAll();
 </script>
 </body>
